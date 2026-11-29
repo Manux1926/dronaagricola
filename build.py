@@ -777,6 +777,9 @@ def build(sid):
     for code in PS_CODES:  # fichero de validación Profitshare (método recomendado)
         with open(os.path.join(out, code + '.html'), 'w') as f:
             f.write(code)
+    # Verificación de Search Console (cuenta casafarasurprize@gmail.com, método de archivo HTML).
+    with open(os.path.join(out, 'googlef1d1c87efb761126.html'), 'w') as f:
+        f.write('google-site-verification: googlef1d1c87efb761126.html')
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p in pages:
         if p['slug'] == '404':
