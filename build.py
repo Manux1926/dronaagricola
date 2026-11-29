@@ -8,6 +8,22 @@ OUT = os.path.join(ROOT, '..', 'out')
 PS_CODES = ('4b117ecedd5396bdf8d4694a050ff64c', 'a4904ead5cafa76fa39f06a137dbe139', '98eda5bf57e12769b802a733f1f129be',
             'b33f3182567693567e2349dac833116f', '295f669d182e8b3e2cc9c129dccc2bf5')
 PS_META = ''.join("<meta name='profitshareid' content='%s' />\n" % x for x in PS_CODES)
+# Cloudflare Web Analytics (gratuito, sin cookies): un token por dominio.
+CF_TOKENS = {
+    'dronaagricola.online': '96368bcf6bed4c91978ad5be4e4cdcb0',
+    'robotgazon.online': '0ae5e2a264854606bc423bc7df0d3616',
+    'gratarexpert.online': 'bbfe6dd0529546219bc081a83b0f0150',
+    'energiemobila.online': 'e62de286ec234beea0c2c84214ead6eb',
+    'sculapotrivita.online': '30b8d6b1c814467a9108bb22aab14095',
+}
+
+
+def cf_beacon(s):
+    tok = CF_TOKENS.get(s.get('domain', ''))
+    if not tok:
+        return ''
+    return ('\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+            'data-cf-beacon=\'{"token": "%s"}\'></script>' % tok)
 PUB = 'ca-pub-3913582839475889'
 UPDATED = '2026-11-24'
 UPDATED_RO = '24 noiembrie 2026'
@@ -334,7 +350,7 @@ def footer(s):
               col1, ''.join('<li><a href="%s">%s</a></li>' % ('/' if t['slug'] == 'index' else '/' + t['slug'] + '.html', t.get('short') or t['h1']) for t in tools),
               ''.join('<li><a href="/%s.html">%s</a></li>' % (a['slug'], a.get('short', a['h1'])) for a in arts),
               esc(s['name']), date_ro(last), NAV_JS,
-              '<script src="/app.js?v=2" defer></script>' if s.get('js') else '')
+              ('<script src="/app.js?v=2" defer></script>' if s.get('js') else '') + cf_beacon(s))
 
 
 def side(s, p):
