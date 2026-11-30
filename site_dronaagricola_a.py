@@ -173,3 +173,187 @@ for _p in _s.SITE['pages']:
                       'proiectul de lege blocat la Camera Deputaților, regulile AACR și ce poți face legal acum.')
         _p['h1'] = 'Este legal stropitul cu drona în România? Situația în 2026'
         _p['lead'] = 'Ce spune legea acum, ce prevede proiectul adoptat de Senat și ce poți face în siguranță până la clarificare.'
+
+# --- 30 nov 2026: prioridad dronaagricola (Search Console: "drona agricola" pos. 14,5; Agras T50/T25; "drona agricola pret")
+_PRICE_SEC = '''<section class="sec" id="preturi"><h2>Cât costă o dronă agricolă în 2026</h2>
+<p>Prețul unei drone agricole în România pornește de la circa 10.000 de euro pentru un model compact și urcă spre 60.000 de euro pentru pachetele mari, cu baterii suplimentare, generator și stație RTK. Iată de unde pornești pentru fiecare model:</p>
+<div class="tw"><table class="t"><tr><th>Model</th><th>Rezervor stropit</th><th>Preț orientativ în România</th><th>Pentru cine</th></tr>
+<tr><td><a href="/dji-agras-t25p.html">DJI Agras T25P</a></td><td>20 L</td><td>de la ~10.100 € (pachet cu 2 baterii)</td><td>vii, livezi, ferme sub ~200 ha</td></tr>
+<tr><td><a href="/dji-agras-t50.html">DJI Agras T50</a></td><td>40 L</td><td>de la ~15.500 € (3 baterii și generator)</td><td>ferme de câteva sute de hectare, prestatori</td></tr>
+<tr><td><a href="/dji-agras-t55.html">DJI Agras T55</a></td><td>50 L</td><td>la cerere (lansat în iulie 2026)</td><td>ferme medii și mari</td></tr>
+<tr><td><a href="/dji-agras-t70p.html">DJI Agras T70P</a></td><td>70 L</td><td>la cerere</td><td>prestatori, peste 1.000 ha pe an</td></tr>
+<tr><td><a href="/dji-agras-t100.html">DJI Agras T100</a></td><td>100 L</td><td>la cerere</td><td>suprafețe foarte mari, flote</td></tr>
+<tr><td><a href="/dji-mavic-3-multispectral.html">DJI Mavic 3 Multispectral</a></td><td>nu stropește (cartografiere)</td><td>~4.500 €</td><td>hărți NDVI, doză variabilă</td></tr></table></div>
+<p class="note">Prețuri orientative din ofertele publicate de dealeri, fără garanție. TVA-ul, reducerile și conținutul pachetului diferă de la un dealer la altul.</p>
+<p>Ce intră în pachet, costurile pe care nu le vezi în ofertă și un calcul de amortizare găsești în ghidul <a href="/cat-costa-o-drona-agricola.html">cât costă o dronă agricolă</a>. Dacă eziți între modele, citește <a href="/dji-agras-comparatie.html">comparația DJI Agras T25P, T50, T55, T70P și T100</a>.</p></section>
+'''
+_HOME_FAQ_ADD = [
+    ('Ce dronă agricolă e potrivită pentru o fermă mică?',
+     'Pentru vii, livezi și ferme de până la circa 200 de hectare tratate pe an, o dronă compactă precum DJI Agras T25P (20 L) e suficientă și o poate opera un singur om. Sub câteva sute de hectare, de multe ori iese mai ieftin un prestator; verifică în calculatorul de cost pe hectar.'),
+    ('Merită o dronă agricolă second-hand?',
+     'Poate merita, dar verifică numărul de cicluri al bateriilor, istoricul de zbor, garanția rămasă și dacă drona poate fi transferată pe contul tău în aplicația DJI. Bateriile sunt cea mai scumpă piesă de schimb, așa că o dronă ieftină cu baterii uzate poate ieși scumpă.'),
+]
+
+_COST_BODY = '''<p>O dronă agricolă costă în România între circa 10.000 de euro, pentru un model compact ca DJI Agras T25P, și aproximativ 60.000 de euro pentru un pachet mare cu baterii, generator și stație RTK. Diferența nu vine doar din dronă: vine din <strong>pachet</strong>. Câte baterii primești, ce încărcător, dacă ai generator, RTK, instruire și service fac diferența dintre o dronă care lucrează toată ziua și una care stă la sol.</p>
+
+<h2>Prețuri pe modele în 2026</h2>
+<div class="tw"><table class="t"><tr><th>Model</th><th>Rezervor stropit</th><th>Preț orientativ</th><th>Ce include de obicei</th></tr>
+<tr><td><a href="/dji-agras-t25p.html">DJI Agras T25P</a></td><td>20 L</td><td>de la ~10.100 €</td><td>dronă și 2 baterii, fără generator</td></tr>
+<tr><td><a href="/dji-agras-t50.html">DJI Agras T50</a></td><td>40 L</td><td>de la ~15.500 €</td><td>dronă, 3 baterii, încărcare și generator (înainte de reduceri)</td></tr>
+<tr><td><a href="/dji-agras-t55.html">DJI Agras T55</a></td><td>50 L</td><td>la cerere</td><td>model lansat la 1 iulie 2026, ofertă de la dealer</td></tr>
+<tr><td><a href="/dji-agras-t70p.html">DJI Agras T70P</a></td><td>70 L</td><td>la cerere</td><td>pachete pentru prestatori</td></tr>
+<tr><td><a href="/dji-agras-t100.html">DJI Agras T100</a></td><td>100 L</td><td>la cerere, pachetele mari ajung spre ~60.000 €</td><td>dronă, stație C12000, 3 baterii, RTK, generator trifazat</td></tr>
+<tr><td><a href="/xag-p150-max.html">XAG P150 Max</a></td><td>80 L</td><td>la cerere (în SUA, kitul de bază ~21.700 $)</td><td>de la distribuitorii XAG</td></tr>
+<tr><td><a href="/dji-mavic-3-multispectral.html">DJI Mavic 3 Multispectral</a></td><td>nu stropește</td><td>~4.500 €</td><td>dronă de cartografiere cu RTK</td></tr></table></div>
+<p class="note">Prețuri orientative din ofertele publicate în România și în UE. Unele sunt fără TVA, altele cu TVA; cere întotdeauna oferta scrisă cu TVA inclus. Un exemplu public: o ofertă din octombrie 2026 pornea de la 9.138,30 euro fără TVA pentru un pachet de dronă compactă.</p>
+
+<h2>Ce primești într-un pachet complet</h2>
+<p>Ca exemplu, pachetul DJI Agras T50 al unui dealer autorizat din România cuprinde:</p>
+<ul><li>drona și stația de încărcare;</li>
+<li>3 baterii inteligente de zbor;</li>
+<li>telecomanda cu 2 baterii externe;</li>
+<li>suportul pentru baterii, geanta și kitul de accesorii;</li>
+<li>sistemul de împrăștiere pentru granule;</li>
+<li>o licență DJI Terra Agriculture pe un an.</li></ul>
+<p>Pentru modelele mari (de exemplu T100), pachetul poate include și stația de încărcare C12000, modulul 4G, un repetor de semnal, stația RTK mobilă și un generator trifazat. Când compari oferte, pune-le una lângă alta pe aceste componente, nu doar pe prețul dronei.</p>
+
+<h2>Costurile pe care nu le vezi în ofertă</h2>
+<ul><li><strong>Bateriile.</strong> Au un număr limitat de cicluri și sunt cea mai scumpă piesă de schimb. Cu 2 baterii lucrezi cu pauze; cu 3 sau 4 drona zboară aproape continuu.</li>
+<li><strong>Energia pe câmp.</strong> Încărcarea rapidă cere un generator puternic: stația DJI C10000 are 9.000 W. Fără generator potrivit, pierzi ore pe zi.</li>
+<li><strong>RTK.</strong> Pentru trasee precise ai nevoie de stație RTK proprie sau de abonament la o rețea de corecții.</li>
+<li><strong>Atestatul de pilot.</strong> Cursurile și examenul pentru operator; detalii în ghidul <a href="/atestat-pilot-drona-agricola.html">atestat de pilot pentru drona agricolă</a>.</li>
+<li><strong>Asigurarea</strong> de răspundere civilă față de terți.</li>
+<li><strong>Service-ul și piesele</strong>: elice, duze, pompe. Întreabă cât durează o reparație în sezon și dacă dealerul are dronă la schimb.</li>
+<li><strong>Transportul</strong>: dronele mari, generatorul și rezervoarele de apă cer o autoutilitară sau o remorcă.</li></ul>
+
+<h2>Exemplu de calcul: se amortizează?</h2>
+<p>Să luăm o fermă care tratează 300 de hectare de 4 ori pe an, adică 1.200 de hectare-tratament. Presupunem un pachet de 250.000 de lei cu TVA, amortizat în 5 ani, un cost de operare de 25 lei/ha (energie, piese, operator) și un prestator care cere 80 lei/ha.</p>
+<div class="tw"><table class="t"><tr><th>Element</th><th>Calcul</th><th>Rezultat</th></tr>
+<tr><td>Amortizare pe an</td><td>250.000 lei / 5 ani</td><td>50.000 lei</td></tr>
+<tr><td>Amortizare pe hectar</td><td>50.000 lei / 1.200 ha</td><td>~42 lei/ha</td></tr>
+<tr><td>Cost total dronă proprie</td><td>42 + 25 lei/ha</td><td>~67 lei/ha</td></tr>
+<tr><td>Prestator</td><td>din oferta primită</td><td>80 lei/ha</td></tr>
+<tr><td>Prag de rentabilitate</td><td>50.000 lei / (80 − 25) lei/ha</td><td>~910 ha-tratament pe an</td></tr></table></div>
+<p>În acest exemplu, drona proprie devine mai ieftină decât prestatorul peste circa 910 hectare-tratament pe an. Sub acest prag, prestatorul câștigă. Cifrele sunt ipoteze de lucru, nu prețuri de piață: pune-le pe ale tale în <a href="/calculator-cost-hectar.html">calculatorul de cost pe hectar</a>.</p>
+
+<h2>Dronă agricolă second-hand: la ce să fii atent</h2>
+<p>Pe site-urile de anunțuri apar și drone folosite; de exemplu, un DJI Agras T50 a fost listat în iulie 2026 la circa 63.000 de lei. Înainte să cumperi:</p>
+<ul><li>cere numărul de cicluri al fiecărei baterii și istoricul de zbor din aplicație;</li>
+<li>verifică dacă drona și bateriile pot fi transferate pe contul tău DJI;</li>
+<li>întreabă de garanție, de factură și de ultima revizie;</li>
+<li>testează pompa, duzele și sistemul de împrăștiere înainte de plată.</li></ul>
+
+<h2>Cum ceri o ofertă corectă</h2>
+<ol><li>Spune dealerului suprafața tratată pe an, culturile și forma parcelelor.</li>
+<li>Cere prețul cu TVA și lista completă a pachetului: baterii, încărcare, generator, RTK, licențe.</li>
+<li>Întreabă de instruire, de termenul de intervenție în sezon și de piesele în stoc.</li>
+<li>Întreabă de finanțare: unii dealeri oferă consultanță pentru leasing sau credit.</li>
+<li>Verifică situația legală a tratamentelor cu drona în <a href="/legislatie-drone-agricole-2026.html">ghidul de legislație</a> înainte să plătești.</li></ol>
+<div class="box info">Nu ești sigur ce model ți se potrivește? Vezi <a href="/dji-agras-comparatie.html">comparația DJI Agras</a> sau completează formularul de pe <a href="/">pagina principală</a> și te punem în legătură cu un dealer sau un prestator din zona ta.</div>
+<p class="note">Surse: pagina DJI Agras T50 a dealerului Agricover (conținutul pachetului); fișele oficiale DJI Agriculture (ag.dji.com); ofertele publicate de dealerii din România; un anunț OLX din iulie 2026 pentru prețul second-hand. Actualizat la 30 noiembrie 2026.</p>
+'''
+_COST_FAQ = [
+    ('Cât costă cea mai ieftină dronă agricolă?',
+     'Un pachet cu o dronă compactă (20 L, de exemplu DJI Agras T25P) pornește în România de la circa 9.100–10.100 de euro, în funcție de dealer, de TVA și de numărul de baterii.'),
+    ('Cât costă un DJI Agras T50 în România?',
+     'Ofertele publicate pornesc de la circa 15.500 de euro pentru pachetul cu 3 baterii și generator, înainte de reduceri. Pe piața second-hand, un T50 a fost listat în iulie 2026 la circa 63.000 de lei.'),
+    ('De la câte hectare merită o dronă proprie?',
+     'Depinde de prețul pachetului și de oferta prestatorilor. Într-un exemplu cu pachet de 250.000 de lei și prestator la 80 lei/ha, pragul este în jur de 900 de hectare-tratament pe an. Sub prag, prestatorul iese mai ieftin.'),
+]
+
+_AGRAS_BODY = '''<p>DJI domină piața dronelor agricole, iar în România gama Agras se vinde prin dealeri autorizați. În 2026 contează cinci modele: <a href="/dji-agras-t25p.html">T25P</a>, <a href="/dji-agras-t50.html">T50</a>, <a href="/dji-agras-t55.html">T55</a>, <a href="/dji-agras-t70p.html">T70P</a> și <a href="/dji-agras-t100.html">T100</a>. Mai jos găsești diferențele care contează în câmp, cum se compară T25 cu T25P și T50 cu noul T55, și ce model se potrivește suprafeței tale.</p>
+
+<h2>Gama DJI Agras 2026 pe scurt</h2>
+<div class="tw"><table class="t"><tr><th>Model</th><th>Stropit</th><th>Debit maxim</th><th>Lățime stropit</th><th>Împrăștiere</th><th>Preț orientativ</th></tr>
+<tr><td>T25P</td><td>20 L</td><td>24 L/min (4 duze)</td><td>4–7 m</td><td>25 kg</td><td>de la ~10.100 €</td></tr>
+<tr><td>T50</td><td>40 L</td><td>24 L/min (4 duze)</td><td>4–11 m</td><td>50 kg, până la 108 kg/min</td><td>de la ~15.500 €</td></tr>
+<tr><td>T55</td><td>50 L</td><td>50 L/min (4 duze)</td><td>4–11 m</td><td>55 kg, până la 400 kg/min</td><td>la cerere</td></tr>
+<tr><td>T70P</td><td>70 L</td><td>40 L/min</td><td>—</td><td>rezervor 100 L, până la 400 kg/min</td><td>la cerere</td></tr>
+<tr><td>T100</td><td>100 L</td><td>40 L/min (4 duze)</td><td>5–13 m</td><td>rezervor 150 L, până la 400 kg/min</td><td>la cerere</td></tr></table></div>
+<p class="note">Date din fișele oficiale DJI Agriculture; prețuri orientative din ofertele publicate în România. Verifică fișa tehnică și configurația exactă la dealer.</p>
+
+<h2>DJI Agras T25P: compactă, pentru un singur om</h2>
+<p>T25P duce 20 kg de soluție sau 25 kg de granule și se pliază suficient de mult cât să încapă într-o mașină obișnuită. E gândită pentru vii, livezi, parcele mici și terenuri în pantă, unde o dronă mare pierde timp la întoarceri. Are lățime de stropit de 4–7 m și Safety System 3.0 pentru ocolirea obstacolelor.</p>
+<p><strong>Pentru cine:</strong> ferme sub circa 200 de hectare tratate pe an, viticultori, pomicultori și prestatori la început de drum. Detalii și ofertă pe <a href="/dji-agras-t25p.html">pagina DJI Agras T25P</a>.</p>
+
+<h2>T25 sau T25P: care e diferența?</h2>
+<p>Agras T25 a fost lansat în aprilie 2024, împreună cu T50. T25P a fost lansat global în iulie 2025 și a ajuns la dealerii din Europa în noiembrie 2025. Păstrează designul compact și pliabil al lui T25, cu aceeași sarcină de stropit de 20 kg, dar primește:</p>
+<ul><li>un sistem de împrăștiere nou, cu șnec de precizie (Spreading System 4.0), pentru 25 kg de granule;</li>
+<li>Safety System 3.0, cu detecție mai bună a obstacolelor;</li>
+<li>urmărirea terenului pe pante mari.</li></ul>
+<p>Dacă găsești un T25 nou la preț bun, rămâne o dronă capabilă. Pentru o achiziție nouă în 2026, T25P este varianta actuală, cu piese și suport pe termen mai lung.</p>
+
+<h2>DJI Agras T50: calul de povară al fermelor mari</h2>
+<p>T50 este modelul cel mai vândut al gamei. Duce 40 L de soluție sau 50 kg de granule, stropește pe 4–11 m și, după producător, ajunge până la 21,3 ha/oră pe teren drept. În practică, cu realimentări, schimburi de baterii și parcele neregulate, randamentul real e mai mic. Are radare față și spate și vedere binoculară, deci urmărește terenul și ocolește obstacolele în mod automat.</p>
+<p><strong>Pentru cine:</strong> culturi mari (cereale, floarea-soarelui, porumb, rapiță), ferme de câteva sute de hectare și prestatori. Vezi <a href="/dji-agras-t50.html">pagina DJI Agras T50</a>.</p>
+
+<h2>T50 sau T55: merită noul model?</h2>
+<p>DJI Agras T55 a fost lansat la 1 iulie 2026 ca urmaș al T50. Diferențele principale:</p>
+<div class="tw"><table class="t"><tr><th></th><th>T50</th><th>T55</th></tr>
+<tr><td>Rezervor stropit</td><td>40 L</td><td>50 L</td></tr>
+<tr><td>Debit maxim stropit</td><td>24 L/min</td><td>50 L/min</td></tr>
+<tr><td>Împrăștiere</td><td>50 kg, până la 108 kg/min</td><td>55 kg, până la 400 kg/min</td></tr>
+<tr><td>Ridicare de sarcini</td><td>—</td><td>40 kg, cablu de 10 m</td></tr>
+<tr><td>Greutate cu baterie</td><td>52 kg</td><td>45 kg</td></tr></table></div>
+<p>T55 câștigă clar la fertilizare granulară și la tratamentele cu volum mare de soluție. Dacă faci mai ales erbicidări și fungicide cu volume mici, un T50 la preț redus rămâne o alegere foarte bună. Vezi <a href="/dji-agras-t55.html">pagina DJI Agras T55</a>.</p>
+
+<h2>DJI Agras T70P și T100: pentru prestatori și suprafețe mari</h2>
+<p><strong>T70P</strong> are rezervor de 70 L, debit de 40 L/min și viteză de lucru de până la 20 m/s. E făcut pentru prestatorii care vor multe hectare pe zi cu o singură dronă. <strong>T100</strong> este vârful gamei: 100 L la stropit, 150 L la împrăștiere, lățime de până la 13 m, LiDAR și posibilitatea de a ridica 80 kg. Ambele cer generator trifazat, mai multe baterii și o echipă la sol. Detalii pe paginile <a href="/dji-agras-t70p.html">T70P</a> și <a href="/dji-agras-t100.html">T100</a>.</p>
+
+<h2>Ce model alegi după suprafață</h2>
+<div class="tw"><table class="t"><tr><th>Suprafață tratată pe an</th><th>Recomandare</th></tr>
+<tr><td>Sub ~200 ha, vii, livezi, pante</td><td>T25P sau un prestator</td></tr>
+<tr><td>200–1.000 ha, culturi mari</td><td>T50 sau T55</td></tr>
+<tr><td>Peste 1.000 ha, prestări</td><td>T70P, T100 sau două drone mai mici</td></tr></table></div>
+<p>Înainte de alegere, verifică patru lucruri:</p>
+<ol><li><strong>Forma parcelelor.</strong> Pe parcele mici și neregulate, o dronă mare pierde avantajul, pentru că oricum întoarce și realimentează des.</li>
+<li><strong>Volumul de soluție la hectar.</strong> La volume mari, rezervorul și debitul contează mai mult decât viteza.</li>
+<li><strong>Logistica.</strong> Dronele mari cer generator, apă la margine de câmp și cel puțin doi oameni.</li>
+<li><strong>Service-ul local.</strong> Un sezon pierdut costă mai mult decât diferența de preț dintre modele.</li></ol>
+
+<h2>Alternative la DJI</h2>
+<p>Principalul rival este <a href="/xag-p150-max.html">XAG P150 Max</a>, cu rezervor de 80 L și posibilitatea ca un singur pilot să conducă două drone. Pentru cartografiere, <a href="/dji-mavic-3-multispectral.html">DJI Mavic 3 Multispectral</a> face hărțile NDVI pe care drona de stropit le folosește la aplicarea cu doză variabilă.</p>
+<div class="box info">Prețurile pe pachete și costurile ascunse sunt în ghidul <a href="/cat-costa-o-drona-agricola.html">cât costă o dronă agricolă</a>. Ca să vezi dacă drona proprie se amortizează la suprafața ta, folosește <a href="/calculator-cost-hectar.html">calculatorul de cost pe hectar</a>.</div>
+<p class="note">Surse: fișele oficiale DJI Agriculture pentru T25P, T50, T55, T70P și T100 (ag.dji.com); comunicatele DJI din iulie și noiembrie 2025 despre lansarea T100, T70P și T25P; ofertele publicate de dealerii din România. Actualizat la 30 noiembrie 2026.</p>
+'''
+_AGRAS_FAQ = [
+    ('Care este diferența dintre DJI Agras T25 și T25P?',
+     'Ambele duc 20 kg la stropit și au același design compact. T25P, lansat în 2025, adaugă un sistem de împrăștiere cu șnec de 25 kg (Spreading System 4.0) și Safety System 3.0. Pentru o achiziție nouă în 2026, T25P este varianta actuală.'),
+    ('DJI Agras T50 sau T55?',
+     'T55 (iulie 2026) are 50 L în loc de 40 L, debit de până la 50 L/min și împrăștie până la 400 kg/min, deci e mai bun la fertilizare și la volume mari. Pentru erbicidări și fungicide cu volum mic, un T50 la preț bun rămâne o alegere solidă.'),
+    ('Câte hectare face pe oră un DJI Agras T50?',
+     'Producătorul indică până la 21,3 ha/oră pe teren drept. În practică, cu realimentări, schimburi de baterii și parcele neregulate, randamentul este mai mic; folosește o valoare prudentă în calcule.'),
+]
+
+for _p in _s.SITE['pages']:
+    if _p['slug'] == 'index':
+        _p['title'] = 'Drona agricolă 2026: prețuri, modele DJI Agras, comparație'
+        _p['desc'] = ('Ce dronă agricolă alegi în 2026 și cât costă în România: DJI Agras T25P, T50, T55, T70P, T100, '
+                      'XAG P150 Max și Mavic 3M, cu prețuri, specificații și dealeri.')
+        _p['h1'] = 'Drone agricole 2026: ce dronă agricolă alegi și cât costă'
+        if 'id="preturi"' not in _p['body']:
+            _p['body'] = _p['body'].replace('<section class="sec"><h2>Cum alegi în 3 întrebări</h2>',
+                                            _PRICE_SEC + '<section class="sec"><h2>Cum alegi în 3 întrebări</h2>', 1)
+        _qs = [q for q, a in _p.get('faq', [])]
+        _p['faq'] = list(_p.get('faq', [])) + [x for x in _HOME_FAQ_ADD if x[0] not in _qs]
+        _p['modified'] = '2026-11-30'
+    if _p['slug'] == 'cat-costa-o-drona-agricola':
+        _p['body'] = _COST_BODY
+        _p['faq'] = _COST_FAQ
+        _p['title'] = 'Drona agricolă preț 2026: cât costă și ce primești'
+        _p['desc'] = ('Cât costă o dronă agricolă în România în 2026: prețuri DJI Agras de la ~10.100 €, ce conține pachetul, '
+                      'costuri ascunse, second-hand și calcul de amortizare.')
+        _p['h1'] = 'Cât costă o dronă agricolă în 2026: prețuri și pachete'
+        _p['lead'] = 'Prețuri pe modele, ce primești în pachet, costurile pe care nu le vezi și când se amortizează.'
+        _p['modified'] = '2026-11-30'
+        _p['date_ro'] = '30 noiembrie 2026'
+    if _p['slug'] == 'dji-agras-comparatie':
+        _p['body'] = _AGRAS_BODY
+        _p['faq'] = _AGRAS_FAQ
+        _p['title'] = 'DJI Agras T25P, T50, T55, T70P, T100: comparație 2026'
+        _p['desc'] = ('Comparația DJI Agras 2026: T25P, T50, T55, T70P și T100. Rezervor, debit, împrăștiere, prețuri, '
+                      'T25 vs T25P, T50 vs T55 și ce model alegi după suprafață.')
+        _p['h1'] = 'DJI Agras T25P, T50, T55, T70P și T100: ce model alegi'
+        _p['lead'] = 'Specificațiile care contează în câmp, diferențele dintre generații și recomandarea pe suprafețe.'
+        _p['modified'] = '2026-11-30'
+        _p['date_ro'] = '30 noiembrie 2026'
