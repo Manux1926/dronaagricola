@@ -370,7 +370,7 @@ def _lead_box(what, slug):
             '<div><label class="f" for="e_' + slug + '">E-mail</label><input id="e_' + slug + '" name="email" type="email" required></div></div>'
             '<div class="grid2" style="margin-top:10px"><div><label class="f" for="i_' + slug + '">Ce te interesează</label><select id="i_' + slug + '" name="interes">'
             '<option>Cumpăr dronă</option><option>Prestator (stropit cu drona)</option><option>Cartografiere / monitorizare</option></select></div>'
-            '<div><label class="f" for="t_' + slug + '">Telefon (opțional)</label><input id="t_' + slug + '" name="telefon" type="tel"></div></div>'
+            '<div><label class="f" for="t_' + slug + '">Telefon (opțional)</label><input id="t_' + slug + '" name="telefon" type="text" inputmode="tel"></div></div>'
             '<p class="note">Datele sunt folosite doar pentru a-ți răspunde și a te pune în legătură cu un dealer sau prestator, conform '
             '<a href="/politica-confidentialitate.html">politicii de confidențialitate</a>.</p>'
             '<button class="btn" type="submit">Trimite cererea</button></form></div>')
