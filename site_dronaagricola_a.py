@@ -357,3 +357,30 @@ for _p in _s.SITE['pages']:
         _p['lead'] = 'Specificațiile care contează în câmp, diferențele dintre generații și recomandarea pe suprafețe.'
         _p['modified'] = '2026-11-30'
         _p['date_ro'] = '30 noiembrie 2026'
+
+# --- 1 dic 2026: formulario de peticion de oferta (leads) en fichas de producto y guias
+def _lead_box(what, slug):
+    return ('<div class="box info" id="oferta" style="margin-top:28px"><h2 style="margin-top:0">Cere oferte pentru ' + what + '</h2>'
+            '<p>Spune-ne județul și suprafața. Te punem în legătură cu dealeri autorizați și prestatori din zona ta. Gratuit și fără obligații.</p>'
+            '<form action="https://formspree.io/f/mjywywjw" method="POST">'
+            '<input type="hidden" name="_subject" value="Cerere oferta DronaAgricola: ' + what + '">'
+            '<input type="hidden" name="pagina" value="' + slug + '">'
+            '<div class="grid3"><div><label class="f" for="j_' + slug + '">Județ</label><input id="j_' + slug + '" name="judet" type="text" required></div>'
+            '<div><label class="f" for="h_' + slug + '">Hectare</label><input id="h_' + slug + '" name="hectare" type="number" min="1" required></div>'
+            '<div><label class="f" for="e_' + slug + '">E-mail</label><input id="e_' + slug + '" name="email" type="email" required></div></div>'
+            '<div class="grid2" style="margin-top:10px"><div><label class="f" for="i_' + slug + '">Ce te interesează</label><select id="i_' + slug + '" name="interes">'
+            '<option>Cumpăr dronă</option><option>Prestator (stropit cu drona)</option><option>Cartografiere / monitorizare</option></select></div>'
+            '<div><label class="f" for="t_' + slug + '">Telefon (opțional)</label><input id="t_' + slug + '" name="telefon" type="tel"></div></div>'
+            '<p class="note">Datele sunt folosite doar pentru a-ți răspunde și a te pune în legătură cu un dealer sau prestator, conform '
+            '<a href="/politica-confidentialitate.html">politicii de confidențialitate</a>.</p>'
+            '<button class="btn" type="submit">Trimite cererea</button></form></div>')
+
+for _x in _s.SITE['products']:
+    if 'id="oferta"' not in _x.get('desc', ''):
+        _x['desc'] = _x['desc'] + '\n' + _lead_box(_x['name'], _x['slug'])
+for _p in _s.SITE['pages']:
+    if _p.get('kind') in ('article', 'tool') and 'id="oferta"' not in _p.get('body', ''):
+        _p['body'] = _p['body'] + '\n' + _lead_box('o dronă agricolă', _p['slug'])
+for _p in PAGES:
+    if 'id="oferta"' not in _p.get('body', ''):
+        _p['body'] = _p['body'] + '\n' + _lead_box('o dronă agricolă', _p['slug'])
