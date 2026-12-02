@@ -384,3 +384,7 @@ for _p in _s.SITE['pages']:
 for _p in PAGES:
     if 'id="oferta"' not in _p.get('body', ''):
         _p['body'] = _p['body'] + '\n' + _lead_box('o dronă agricolă', _p['slug'])
+
+# --- 2 dic 2026: model RoboAsig: caseta de oferta sus duce la formularul de cerere oferta
+_s.SITE['top_offer'] = {'text': '<b>Vrei prețuri reale pentru zona ta?</b> Spune-ne județul și suprafața și te punem în legătură cu dealeri și prestatori. Gratuit.',
+                        'href': '#oferta', 'btn': 'Cere oferte'}

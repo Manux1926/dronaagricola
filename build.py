@@ -92,6 +92,8 @@ table.t td.n,table.t th.n{text-align:right;white-space:nowrap}
 .note{font-size:14px;color:var(--mut)}
 .box{background:#fff;border:1px solid var(--line);border-left:5px solid var(--ac);border-radius:12px;padding:14px 16px;margin:18px 0}
 .box.info{border-left-color:var(--c2)}
+.topoffer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.topoffer p{margin:0;flex:1 1 260px}.topoffer .btn{white-space:nowrap}
+.share{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 18px;font-size:14px;color:#5b6672}.share .sh{display:inline-block;padding:7px 12px;border-radius:8px;color:#fff;text-decoration:none;font-weight:700}.share .fb{background:#1877f2}.share .wa{background:#1fa855}
 main.content{padding:26px 0 10px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px}
 @media(max-width:900px){.cols{grid-template-columns:1fr}}
@@ -656,6 +658,23 @@ def fill(s, body):
     return body
 
 
+def top_offer(s, p):
+    """Caseta de oferta sub primul paragraf (model RoboAsig). Implicit foloseste side_*; un site o poate inlocui cu s['top_offer']."""
+    o = s.get('top_offer') or {'text': '<b>%s</b> %s' % (s['side_title'], s['side_text']), 'href': s.get('side_href', '/'), 'btn': s.get('side_btn', 'Deschide calculatorul')}
+    if p['slug'] + '.html' in o['href']:
+        return ''
+    return '<div class="box topoffer"><p>%s</p><a class="btn" href="%s">%s</a></div>' % (o['text'], o['href'], o['btn'])
+
+
+def share_html(s, p):
+    from urllib.parse import quote
+    u = url(s, p['slug'])
+    t = strip_tags(p.get('h1', p.get('title', '')))
+    return ('<div class="share"><span>Trimite și altora:</span>'
+            '<a class="sh fb" href="https://www.facebook.com/sharer/sharer.php?u=%s" target="_blank" rel="noopener">Facebook</a>'
+            '<a class="sh wa" href="https://wa.me/?text=%s" target="_blank" rel="noopener">WhatsApp</a></div>') % (quote(u, safe=''), quote(t + ' ' + u, safe=''))
+
+
 def render(s, p):
     if p.get('body'):
         p = dict(p, body=fill(s, p['body']))
@@ -667,14 +686,14 @@ def render(s, p):
                                                  p['body'], faq_html(p.get('faq')))
     elif kind == 'product':
         h += """<section class="pagehead" style="padding-bottom:48px"><div class="wrap"><div class="crumbs"><a href="/">%s</a> › <a href="/#modele">Modele</a></div><h1>%s</h1><p>%s</p></div></section>
-<div class="wrap">%s</div>""" % (esc(s['name']), p['h1'], p['lead'], product_page(s, p['prod']))
+<div class="wrap">%s%s</div>""" % (esc(s['name']), p['h1'], p['lead'], top_offer(s, p) + share_html(s, p), product_page(s, p['prod']))
     elif kind == 'tool':
         h += """<section class="pagehead" style="padding-bottom:58px"><div class="wrap"><div class="crumbs"><a href="/">%s</a> › %s</div><h1>%s</h1><p>%s</p></div></section>
-<main><div class="wrap">%s%s</div></main>""" % (esc(s['name']), p.get('crumb', p['h1']), p['h1'], p['lead'], p['body'], faq_html(p.get('faq')))
+<main><div class="wrap">%s%s%s</div></main>""" % (esc(s['name']), p.get('crumb', p['h1']), p['h1'], p['lead'], top_offer(s, p) + share_html(s, p), p['body'], faq_html(p.get('faq')))
     elif kind == 'article':
         h += """<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="/">%s</a> › <a href="/ghiduri.html">Ghiduri</a></div><h1>%s</h1><p>%s</p></div></section>
-<main class="content"><div class="wrap cols"><article class="prose"><div class="meta">Actualizat: %s · %s</div>%s%s</article>%s</div></main>""" % (
-            esc(s['name']), p['h1'], p['lead'], p.get('date_ro', UPDATED_RO), s['name'], p['body'], faq_html(p.get('faq')), side(s, p))
+<main class="content"><div class="wrap cols"><article class="prose"><div class="meta">Actualizat: %s · %s</div>%s%s%s%s</article>%s</div></main>""" % (
+            esc(s['name']), p['h1'], p['lead'], p.get('date_ro', UPDATED_RO), s['name'], top_offer(s, p) + share_html(s, p), p['body'], faq_html(p.get('faq')), share_html(s, p), side(s, p))
     else:
         h += """<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="/">%s</a></div><h1>%s</h1><p>%s</p></div></section>
 <main class="content"><div class="wrap"><article class="prose">%s</article></div></main>""" % (esc(s['name']), p['h1'], p.get('lead', ''), p['body'])
