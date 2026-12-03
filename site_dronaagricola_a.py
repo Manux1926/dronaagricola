@@ -388,3 +388,103 @@ for _p in PAGES:
 # --- 2 dic 2026: model RoboAsig: caseta de oferta sus duce la formularul de cerere oferta
 _s.SITE['top_offer'] = {'text': '<b>Vrei prețuri reale pentru zona ta?</b> Spune-ne județul și suprafața și te punem în legătură cu dealeri și prestatori. Gratuit.',
                         'href': '#oferta', 'btn': 'Cere oferte'}
+
+# --- 3 dic 2026: pagina noua „drona pentru erbicidat” + calculatorul cost/hectar extins
+_ERB_BODY = """<p>„Drona pentru erbicidat” este una dintre cele mai căutate expresii despre dronele agricole. Fermierii vor să știe trei lucruri: dacă drona face treaba unui erbicidator, cât costă la hectar și dacă e legal. Mai jos ai răspunsurile, cu cifrele producătorilor și cu situația legală la zi.</p>
+<div class="box info"><b>Pe scurt, despre legalitate (decembrie 2026):</b> Senatul a adoptat pe 25 noiembrie 2025 proiectul care reglementează tratamentele fitosanitare cu drona, dar legea are nevoie și de votul final al Camerei Deputaților, apoi de promulgare. Până atunci nu există un cadru legal clar, iar la nivelul UE pulverizarea aeriană este interzisă în principiu. Înainte de orice tratament, cere în scris confirmarea Oficiului Fitosanitar Județean. Detalii în <a href="/legislatie-drone-agricole-2026.html">ghidul de legislație</a>.</div>
+
+<h2>Cum erbicidează o dronă</h2>
+<p>O dronă de stropit zboară automat pe un traseu planificat, la 2–4 m deasupra culturii, și pulverizează prin duze centrifugale. Trei lucruri o deosebesc de un erbicidator clasic:</p>
+<ul><li><strong>Volum foarte mic de soluție.</strong> Drona lucrează de obicei cu zeci de litri de soluție la hectar, nu cu sute. Un fermier din Republica Moldova care a comparat cele două metode pe același lan de grâu a lucrat cu circa 10 L de apă la hectar cu drona și cu circa 200 L cu tractorul. Doza de substanță activă rămâne cea de pe etichetă; se schimbă doar apa.</li>
+<li><strong>Nu calcă lanul.</strong> Nu lasă urme de roți și poate intra după ploaie, când terenul nu ține tractorul.</li>
+<li><strong>Picături reglabile.</strong> La modelele DJI Agras picătura se reglează între 50 și 500 μm. Pentru erbicide se aleg de regulă picături mai mari, care sunt luate mai puțin de vânt.</li></ul>
+
+<h2>Dronă sau erbicidator: comparația</h2>
+<div class="tw"><table class="t"><tr><th></th><th>Dronă de stropit (ex. Agras T50)</th><th>Erbicidator tractat</th></tr>
+<tr><td>Lățime de lucru</td><td>4–11 m</td><td>de obicei 12–36 m (rampă)</td></tr>
+<tr><td>Volum de soluție</td><td>zeci de L/ha</td><td>de obicei 100–300 L/ha</td></tr>
+<tr><td>Randament</td><td>până la ~21 ha/oră pe teren drept, după producător; mai puțin în practică</td><td>lățime × viteză (ex. 24 m × 8 km/h ≈ 19 ha/oră teoretic), minus întoarceri și alimentări</td></tr>
+<tr><td>Compactare, urme în lan</td><td>nu</td><td>da</td></tr>
+<tr><td>Teren umed sau în pantă</td><td>poate lucra; urmărește terenul</td><td>limitat</td></tr>
+<tr><td>Risc de derivă</td><td>mai mare, crește cu înălțimea și vântul</td><td>mai mic, rampa e aproape de sol</td></tr>
+<tr><td>Situație legală (RO, 2026)</td><td>neclară, lege în Parlament</td><td>reglementat</td></tr></table></div>
+<p>Pe scurt: pe parcele mari și plane, cu tractorul deja plătit, erbicidatorul rămâne greu de bătut. Drona câștigă pe parcele mici sau neregulate, pe pante, pe teren umed și acolo unde urmele de roți costă recoltă.</p>
+
+<h2>Erbicidare localizată (spot spraying)</h2>
+<p>Cea mai mare economie nu vine din apă, ci din erbicid. O dronă de cartografiere, cum e <a href="/dji-mavic-3-multispectral.html">DJI Mavic 3 Multispectral</a>, face harta lanului, iar drona de stropit aplică erbicid doar pe zonele cu buruieni. Într-un studiu de caz DJI din Ungaria, la combaterea pălămidei, această metodă a redus cantitatea de erbicid la jumătate. Funcționează bine pentru buruieni care cresc în vetre; când buruienile sunt peste tot, avantajul scade. Pe larg, în ghidul despre <a href="/drona-monitorizare-culturi.html">monitorizarea culturilor cu drona</a>.</p>
+
+<h2>Ce să verifici înainte de un tratament</h2>
+<ol><li><strong>Eticheta produsului.</strong> Verifică dacă eticheta permite aplicarea cu drona sau aeriană. Nu orice erbicid omologat pentru tractor e omologat și pentru dronă.</li>
+<li><strong>Vântul și culturile vecine.</strong> Erbicidele totale sau hormonale pot afecta via, livada sau grădina vecinului. Nu zbura pe vânt, păstrează distanța față de culturile sensibile și alege picături mari.</li>
+<li><strong>Stupinele din zonă.</strong> Apicultorii sunt printre cei mai critici față de stropitul aerian; anunță-i din timp, chiar dacă erbicidele nu sunt insecticide.</li>
+<li><strong>Operatorul.</strong> Drona de stropit se pilotează în categoria „specifică”, cu certificat AACR. Vezi <a href="/atestat-pilot-drona-agricola.html">ce atestat îți trebuie</a>.</li>
+<li><strong>Confirmarea scrisă de la Oficiul Fitosanitar Județean</strong>, până când legea e votată.</li></ol>
+
+<h2>Cât costă erbicidatul cu drona</h2>
+<p>Ai două variante: plătești un prestator la hectar sau cumperi drona. Prețul unui pachet complet pornește de la circa 10.000 de euro pentru un model compact și ajunge la peste 50.000 de euro pentru unul mare (detalii în <a href="/cat-costa-o-drona-agricola.html">cât costă o dronă agricolă</a>). Prețurile prestatorilor diferă mult de la o zonă la alta, de aceea nu publicăm un tarif „de piață”: cere două-trei oferte și pune cifrele în <a href="/calculator-cost-hectar.html">calculatorul de cost pe hectar</a>. Acolo vezi de la câte hectare tratate pe an merită drona proprie.</p>
+
+<h2>Ce dronă alegi pentru erbicidat</h2>
+<ul><li><strong>Sub ~100 ha, parcele mici, vii, livezi:</strong> un model compact, ca <a href="/dji-agras-t25p.html">DJI Agras T25P</a>.</li>
+<li><strong>Ferme medii și prestatori la început de drum:</strong> <a href="/dji-agras-t50.html">Agras T50</a> sau <a href="/dji-agras-t55.html">T55</a>.</li>
+<li><strong>Suprafețe mari, prestatori:</strong> <a href="/dji-agras-t100.html">Agras T100</a> sau <a href="/xag-p150-max.html">XAG P150 Max</a>.</li></ul>
+<p>Toate modelele, față în față, sunt în <a href="/dji-agras-comparatie.html">comparația DJI Agras</a>.</p>
+"""
+_ERB_FAQ = [
+    ('Pot erbicida legal cu drona în România?', 'Situația nu este clară. Proiectul de lege adoptat de Senat pe 25 noiembrie 2025 așteaptă votul final al Camerei Deputaților, iar regulile UE interzic în principiu pulverizarea aeriană. Înainte de orice tratament, cere în scris confirmarea Oficiului Fitosanitar Județean.'),
+    ('Câtă soluție folosește drona la hectar?', 'De obicei zeci de litri pe hectar, față de 100–300 L la un erbicidator clasic. Doza de substanță activă rămâne cea de pe eticheta produsului; se reduce doar cantitatea de apă.'),
+    ('Merită drona sau un prestator pentru erbicidat?', 'Sub câteva sute de hectare tratate pe an, prestatorul iese aproape mereu mai ieftin. Peste prag, drona proprie câștigă. Pune ofertele primite în calculatorul de cost pe hectar ca să vezi pragul pentru ferma ta.'),
+]
+PAGES.append({
+    'slug': 'drona-pentru-erbicidat',
+    'date': '2026-12-03',
+    'date_ro': '3 decembrie 2026',
+    'title': 'Dronă pentru erbicidat: cost, randament și legalitate',
+    'kind': 'article',
+    'short': 'Dronă pentru erbicidat',
+    'desc': 'Drona pentru erbicidat în 2026: cât lichid folosește la hectar, randament față de erbicidator, erbicidare localizată, ce e legal în România și ce model alegi.',
+    'h1': 'Dronă pentru erbicidat: ce poate, cât costă și ce e legal în 2026',
+    'lead': 'Volum mic de soluție, fără urme în lan și erbicid doar unde sunt buruieni. Dar și derivă, etichete și o lege încă nevotată.',
+    'body': _ERB_BODY + '\n' + _lead_box('erbicidat cu drona', 'drona-pentru-erbicidat'),
+    'faq': _ERB_FAQ,
+})
+
+_CALC_ADD = """
+<section class="sec"><h2>Ce intră în fiecare cost</h2>
+<ul><li><strong>Dronă proprie:</strong> prețul pachetului împărțit la anii de amortizare, plus costul de operare pe hectar (energie, piese de uzură, operator). Calculatorul împarte totul la hectarele tratate pe an, adică suprafața înmulțită cu numărul de tratamente.</li>
+<li><strong>Prestator cu dronă:</strong> prețul pe hectar din oferta primită, înmulțit cu hectarele tratate. Nu ai investiție, dar depinzi de calendarul prestatorului.</li>
+<li><strong>Tractor și erbicidator:</strong> costul tău pe hectar, cu motorină, uzură și om. Dacă ai deja utilajele, pune doar costul variabil.</li></ul>
+<p>Valorile completate din start (pachet de 250.000 lei, 25 lei/ha operare, 80 lei/ha prestator, 110 lei/ha tractor) sunt ipoteze de lucru, nu prețuri de piață. Înlocuiește-le cu ofertele tale.</p></section>
+
+<section class="sec"><h2>Trei exemple calculate</h2>
+<p>Cu valorile de pornire din calculator și 4 tratamente pe an:</p>
+<div class="tw"><table class="t"><tr><th>Fermă</th><th>Hectare tratate/an</th><th>Dronă proprie</th><th>Prestator</th><th>Tractor</th><th>Zile de lucru cu drona</th></tr>
+<tr><td>100 ha</td><td>400</td><td>150 lei/ha</td><td>80 lei/ha</td><td>110 lei/ha</td><td>~6</td></tr>
+<tr><td>300 ha</td><td>1.200</td><td>67 lei/ha</td><td>80 lei/ha</td><td>110 lei/ha</td><td>~17</td></tr>
+<tr><td>1.000 ha</td><td>4.000</td><td>38 lei/ha</td><td>80 lei/ha</td><td>110 lei/ha</td><td>~56</td></tr></table></div>
+<p>Pragul de rentabilitate față de prestator iese la circa <strong>910 hectare tratate pe an</strong>: amortizarea anuală (50.000 lei) împărțită la diferența dintre prețul prestatorului și costul tău de operare (80 − 25 = 55 lei/ha). La 100 ha cu 4 tratamente, prestatorul e de departe mai ieftin; la 300 ha, drona proprie începe să câștige.</p>
+<p>Atenție la ultima coloană: la 1.000 ha cu 4 tratamente, o singură dronă are nevoie de aproape 56 de zile de zbor efectiv pe an. Ferestrele de tratament sunt scurte, așa că la suprafețe mari îți trebuie două drone sau un prestator pentru vârfuri.</p></section>
+
+<section class="sec"><h2>Când iese greșit calculul</h2>
+<ul><li><strong>Productivitatea reală e mai mică decât cea din broșură.</strong> Producătorii dau ha/oră pe teren drept; cu realimentări, schimburi de baterii și parcele neregulate, pune o valoare prudentă.</li>
+<li><strong>Bateriile se uzează.</strong> Un set de baterii nu ține toată durata de amortizare; include înlocuirea lor în costul de operare.</li>
+<li><strong>Prestări pentru vecini.</strong> Dacă vinzi servicii, crești hectarele tratate pe an și scazi costul pe hectar. Pune-le în suprafață.</li>
+<li><strong>Legalitatea.</strong> Calculul presupune că poți face tratamentele. Vezi <a href="/legislatie-drone-agricole-2026.html">situația legală la zi</a> înainte să cumperi.</li></ul></section>
+
+<section class="sec"><h2>Cum obții cifrele tale</h2>
+<p>Cele mai importante două cifre sunt prețul pachetului și prețul prestatorului din zona ta. Prețurile orientative pe modele sunt în <a href="/cat-costa-o-drona-agricola.html">cât costă o dronă agricolă</a>, iar dacă vrei oferte reale, completează formularul de mai jos: te punem în legătură cu dealeri și prestatori din județul tău. Pentru erbicidat în special, citește și <a href="/drona-pentru-erbicidat.html">ghidul dronei pentru erbicidat</a>.</p></section>
+"""
+_CALC_FAQ = [
+    ('De la câte hectare merită o dronă agricolă proprie?', 'Cu valorile de pornire din calculator (pachet de 250.000 lei amortizat în 5 ani, 25 lei/ha operare, prestator la 80 lei/ha), de la circa 910 hectare tratate pe an, de exemplu 230 ha cu 4 tratamente. Cu ofertele tale, pragul poate fi mai jos sau mai sus.'),
+    ('Cât costă stropitul cu drona la hectar?', 'Pentru o dronă proprie, costul pe hectar scade cu suprafața: în exemplul nostru, de la 150 lei/ha la 400 ha tratate pe an la 38 lei/ha la 4.000 ha. Prețul unui prestator îl afli doar din oferte, pentru că diferă mult între zone.'),
+    ('Câte hectare face o dronă pe zi?', 'Depinde de model și de teren. Cu 12 ha/oră efectiv și 6 ore de zbor pe zi, ies circa 72 ha pe zi. Producătorii indică valori mai mari, de până la ~21 ha/oră pentru Agras T50, dar pe teren drept și fără pauze.'),
+]
+for _p in _s.SITE['pages']:
+    if _p['slug'] == 'calculator-cost-hectar' and '_calc_add_v1' not in _p:
+        _b = _p['body']
+        _i = _b.find('<div class="box info" id="oferta"')
+        _p['body'] = (_b[:_i] + _CALC_ADD + '\n' + _b[_i:]) if _i >= 0 else (_b + _CALC_ADD)
+        _qs = [q for q, a in _p.get('faq', [])]
+        _p['faq'] = list(_p.get('faq', [])) + [x for x in _CALC_FAQ if x[0] not in _qs]
+        _p['modified'] = '2026-12-03'
+        _p['date_ro'] = '3 decembrie 2026'
+        _p['_calc_add_v1'] = True
