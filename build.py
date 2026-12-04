@@ -680,7 +680,11 @@ def render(s, p):
         p = dict(p, body=fill(s, p['body']))
     h = head(s, p) + header(s, p)
     kind = p.get('kind', 'page')
-    if p['slug'] == 'index':
+    if p['slug'] == 'index' and s.get('home_top'):
+        # Portada "escaparate" (estilo Apple): bloque propio a ancho completo y debajo el contenido habitual.
+        h += """%s
+<main><div class="wrap">%s%s</div></main>""" % (s['home_top'], p['body'], faq_html(p.get('faq')))
+    elif p['slug'] == 'index':
         h += """<section class="hero"><div class="wrap"><h1>%s</h1><p>%s</p><div class="badges">%s</div></div></section>
 <main><div class="wrap">%s%s</div></main>""" % (p['h1'], p['lead'], ''.join('<span>%s</span>' % b for b in s['badges']),
                                                  p['body'], faq_html(p.get('faq')))
