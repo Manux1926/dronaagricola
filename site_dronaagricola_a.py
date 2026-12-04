@@ -488,3 +488,48 @@ for _p in _s.SITE['pages']:
         _p['modified'] = '2026-12-03'
         _p['date_ro'] = '3 decembrie 2026'
         _p['_calc_add_v1'] = True
+
+
+# --- 4 dic 2026: portada escaparate (build.py showcase) cu 3 drone
+_SVG_D = """<svg class="xh-svg" viewBox="0 0 900 420" role="img" aria-label="Animație: o dronă agricolă stropește un lan">
+<defs><linearGradient id="xfield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a2a"/><stop offset="1" stop-color="#2c4a16"/></linearGradient></defs>
+<circle cx="140" cy="90" r="40" fill="#f1c232" opacity=".85"/>
+<path d="M0 240 L900 240 L900 420 L0 420z" fill="url(#xfield)"/>
+<g stroke="#6aa84f" stroke-width="5" opacity=".8"><line x1="450" y1="240" x2="-200" y2="420"/><line x1="450" y1="240" x2="0" y2="420"/><line x1="450" y1="240" x2="200" y2="420"/><line x1="450" y1="240" x2="400" y2="420"/><line x1="450" y1="240" x2="600" y2="420"/><line x1="450" y1="240" x2="800" y2="420"/><line x1="450" y1="240" x2="1000" y2="420"/><line x1="450" y1="240" x2="1200" y2="420"/></g>
+<g class="xa-dr"><g class="xa-mist" fill="#bfe3ff"><circle cx="-30" cy="40" r="3"/><circle cx="-12" cy="58" r="3"/><circle cx="8" cy="46" r="3"/><circle cx="26" cy="62" r="3"/><circle cx="-22" cy="76" r="2.5"/><circle cx="16" cy="82" r="2.5"/></g>
+<line x1="-70" y1="0" x2="70" y2="0" stroke="#d9dee5" stroke-width="6"/><rect x="-30" y="-14" width="60" height="30" rx="8" fill="#e9edf2"/><rect x="-16" y="14" width="32" height="18" rx="5" fill="#9aa3ad"/>
+<ellipse class="xa-rot" cx="-70" cy="-6" rx="34" ry="5" fill="#cfd5dc" opacity=".7"/><ellipse class="xa-rot" cx="70" cy="-6" rx="34" ry="5" fill="#cfd5dc" opacity=".7"/></g>
+<text class="xa-cap" x="450" y="80" text-anchor="middle">~10 L de apă la hectar</text>
+</svg>"""
+_s.SITE['showcase'] = {
+    'acc': '#3d8b25', 'glow': '#f1c232', 'hero_bg': '#22381a', 'trim': False,
+    'eyebrow': 'Drone agricole 2026', 'h1': 'Stropești fără să calci lanul.',
+    'sub': 'Prețuri reale, ce e legal acum și de la câte hectare merită drona ta. Fără vânzări, fără presiune.',
+    'cta1': ('Vezi cele 3 drone', '#gama'), 'cta2': ('Calculează costul pe hectar', '/calculator-cost-hectar.html'),
+    'svg': _SVG_D,
+    'css': """.xa-dr{animation:xad 8s ease-in-out infinite}.xa-rot{animation:xar .12s linear infinite}.xa-mist{animation:xam .7s linear infinite}
+.xa-cap{font:600 22px Inter,system-ui,sans-serif;fill:#e8f0dc;opacity:0;animation:xac 8s infinite}
+@keyframes xad{0%{transform:translate(-120px,170px)}50%{transform:translate(1020px,170px)}50.01%{transform:translate(1020px,205px)}100%{transform:translate(-120px,205px)}}
+@keyframes xar{50%{transform:scaleX(.4)}}@keyframes xam{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(18px);opacity:0}}@keyframes xac{0%,10%{opacity:0}20%,85%{opacity:1}100%{opacity:0}}
+.xa-rot{transform-box:fill-box;transform-origin:center}""",
+    'nav': [('#galerie', 'Pe scurt'), ('#cifre', 'În cifre'), ('#gama', 'Cele 3 drone'), ('#fata-in-fata', 'Față în față'), ('#situatii', 'Ghiduri'), ('/calculator-cost-hectar.html', 'Calculator')],
+    'gallery_h': 'Pe scurt.', 'gallery_p': 'Vie și livadă, fermă mare sau doar monitorizare. Glisează.',
+    'gallery': [('dji-agras-t25p', '20 L.', 'Compactă: o duce și o pilotează un singur om.'),
+                ('dji-agras-t50', '40 L.', 'Calul de povară al fermelor mari.'),
+                ('dji-mavic-3-multispectral', '200 ha/zbor.', 'Îți arată unde e nevoie de tratament.')],
+    'stats_h': 'În cifre.', 'stats_p': 'Ce face o dronă de stropit, față de tractor.',
+    'stats': [('21', 'ha/oră', 'Agras T50', 'maximul declarat de producător, pe teren drept'), ('10', 'L/ha', 'apă cu drona', 'față de ~200 L/ha cu tractorul, într-un test pe grâu'),
+              ('72', 'ha/zi', 'în practică', '12 ha/oră × 6 ore de zbor'), ('910', 'ha', 'tratate pe an', 'pragul de la care drona proprie bate prestatorul, în exemplul calculatorului')],
+    'stats_note': 'Cifrele de productivitate sunt ale producătorului; în practică, cu realimentări și schimburi de baterii, randamentul e mai mic. Pragul de rentabilitate depinde de ofertele tale.',
+    'stats_cta': ('Calculează pentru ferma ta', '/calculator-cost-hectar.html'),
+    'line_h': 'Cele 3 drone.', 'line_p': 'Am păstrat doar ce merită: o dronă compactă, una pentru suprafețe mari și una pentru monitorizare.',
+    'line': [('dji-agras-t25p', '20 L'), ('dji-agras-t50', '40 L'), ('dji-mavic-3-multispectral', '4 × 5 MP')],
+    'cmp_h': 'Compactă sau mare?', 'cmp_p': 'Cele două Agras pe care le cer cei mai mulți fermieri, față în față.',
+    'cmp': [('dji-agras-t25p', [('Rezervor stropire', '20 L'), ('Împrăștiere', '25 kg'), ('Greutate', '33 kg'), ('Pentru', 'vii, livezi, parcele mici'), ('Preț', 'de la ~10.100 €')]),
+            ('dji-agras-t50', [('Rezervor stropire', '40 L'), ('Împrăștiere', '50 kg'), ('Productivitate', 'până la 21 ha/oră'), ('Pentru', 'ferme mari, prestatori'), ('Preț', 'de la ~15.500 €')])],
+    'sit_h': 'Înainte să cumperi.', 'sit_p': 'Ghidurile care răspund la întrebările reale.',
+    'sit': [('/drona-pentru-erbicidat.html', '🌾', 'Dronă pentru erbicidat', 'Cost, randament și ce e legal.', '#3d6b1f', '#142408'),
+            ('/legislatie-drone-agricole-2026.html', '⚖️', 'Legislația 2026', 'Ce e legal acum și ce urmează.', '#1f3a5f', '#0b1622'),
+            ('/atestat-pilot-drona-agricola.html', '🎓', 'Atestat de pilot', 'Ce certificate AACR îți trebuie.', '#5a4a1b', '#211b08'),
+            ('/cat-costa-o-drona-agricola.html', '💶', 'Cât costă o dronă', 'Pachete, baterii, costuri ascunse.', '#3d3d45', '#121216')],
+}

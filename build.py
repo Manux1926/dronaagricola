@@ -658,6 +658,104 @@ def fill(s, body):
     return body
 
 
+SHOW_CSS = """.xh{background:radial-gradient(120% 90% at 50% 0,var(--xh1) 0,#0b0f14 60%);color:#f5f5f7;text-align:center;padding:70px 0 0;overflow:hidden}
+.xh .xey{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--xg);font-weight:700;margin:0 0 14px}
+.xh h1{font-size:clamp(38px,7vw,80px);line-height:1.04;letter-spacing:-.025em;margin:0 auto 18px;max-width:15ch;font-weight:800}
+.xh .xsub{font-size:clamp(18px,2.2vw,24px);color:#a1a1a6;max-width:36ch;margin:0 auto 26px;line-height:1.35}
+.xh .xctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.xbtn{display:inline-block;background:var(--xa);color:#fff!important;border-radius:980px;padding:11px 22px;font-weight:700;text-decoration:none;font-size:16px;border:0}
+.xbtn.ghost{background:transparent;color:var(--xg)!important;border:1.5px solid var(--xg)}
+.xlink{color:var(--xa);font-weight:700;text-decoration:none;font-size:16px}
+.xh-svg{display:block;width:min(1000px,100%);margin:0 auto}
+@media (prefers-reduced-motion:reduce){.xh *{animation:none!important}}
+.xnav{position:sticky;top:0;z-index:20;background:rgba(251,251,253,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid #e5e5ea}
+.xnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}.xnav a{white-space:nowrap;color:#1d1d1f;text-decoration:none;font-size:15px;padding:6px 14px;border-radius:980px}.xnav a:hover{background:#ececf0}
+.xsec-h{font-size:clamp(30px,4.6vw,52px);letter-spacing:-.02em;line-height:1.08;margin:0 0 10px;font-weight:800;color:#1d1d1f}
+.xsec-p{font-size:clamp(17px,1.8vw,21px);color:#6e6e73;max-width:44ch;margin:0 0 28px}
+.xg{background:#f5f5f7;padding:70px 0}
+.xg-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:thin}
+.xg-card{flex:0 0 min(330px,80vw);scroll-snap-align:start;background:#fff;border-radius:28px;padding:28px 26px 24px;text-decoration:none;color:#1d1d1f;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(0,0,0,.05);transition:transform .35s ease}
+.xg-card:hover{transform:scale(1.015)}
+.xg-k{font-size:13px;font-weight:700;color:#6e6e73;text-transform:uppercase;letter-spacing:.04em}.xg-card b{font-size:34px;letter-spacing:-.02em;margin:10px 0 2px;line-height:1.05}
+.xg-t{font-size:19px;line-height:1.3;color:#1d1d1f;font-weight:600;min-height:50px}.xg-pic{height:240px;margin:16px 0 8px;display:flex;align-items:center;justify-content:center}.xg-pic img,.xg-pic svg{max-height:240px;width:100%;object-fit:contain}.xg-more{color:var(--xa);font-weight:700;margin-top:auto}
+.xs{background:#000;color:#f5f5f7;padding:80px 0;text-align:center}.xs .xsec-h{color:#f5f5f7}.xs .xsec-p{color:#a1a1a6;margin-left:auto;margin-right:auto}
+.xs-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:10px 0 24px}
+.xs-i{background:#141417;border-radius:24px;padding:28px 18px}.xs-n{font-size:clamp(52px,7vw,80px);font-weight:800;letter-spacing:-.03em;line-height:1;background:linear-gradient(180deg,var(--xg),var(--xa));-webkit-background-clip:text;background-clip:text;color:transparent}
+.xs-n small{font-size:.42em;margin-left:4px}.xs-l{font-size:20px;font-weight:700;margin-top:10px}.xs-c{font-size:14px;color:#86868b}
+.xs .xnote{font-size:13px;color:#86868b;max-width:62ch;margin:0 auto 22px}
+.xl{background:#fff;padding:70px 0}.xl-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.xl-card{background:#f5f5f7;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}.xl-pic{height:230px;background:#fff;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}.xl-pic img,.xl-pic svg{max-height:200px;width:100%;object-fit:contain}
+.xl-b{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}.xl-r{font-size:12px;font-weight:700;color:#bf4800;text-transform:uppercase;letter-spacing:.05em}
+.xl-b h3{margin:6px 0 2px;font-size:22px;color:#1d1d1f}.xl-big{font-size:38px;font-weight:800;letter-spacing:-.02em;color:#1d1d1f;line-height:1.1}
+.xl-b p{color:#6e6e73;font-size:16px;margin:8px 0 12px;flex:1}.xl-p{font-weight:700;color:#1d1d1f;margin-bottom:14px}.xl-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.xc{background:#f5f5f7;padding:70px 0}.xc-g{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:700px){.xc-g{grid-template-columns:1fr}}
+.xc-col{background:#fff;border-radius:28px;padding:28px;text-align:center}.xc-pic{height:200px;display:flex;align-items:center;justify-content:center}.xc-pic img,.xc-pic svg{max-height:200px;width:100%;object-fit:contain}.xc-col h3{font-size:26px;margin:12px 0 4px}.xc-t{color:#6e6e73;min-height:48px}
+.xc-col ul{list-style:none;padding:0;margin:14px 0;text-align:left}.xc-col li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #e5e5ea}.xc-col li span{color:#6e6e73}.xc-p{font-size:22px;font-weight:800;margin:6px 0 14px}
+.xsc{background:#fff;padding:70px 0}.xsc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.xsc a{border-radius:28px;padding:30px 26px;min-height:220px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.xsc a b{font-size:25px;line-height:1.15;letter-spacing:-.01em}.xsc a span{opacity:.85;margin-top:6px}.xsc a i{position:absolute;top:22px;right:24px;font-style:normal;font-size:46px}
+.xr{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.xr.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.xr{opacity:1;transform:none;transition:none}}"""
+
+SHOW_JS = """<script>(function(){var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);
+e.target.querySelectorAll('[data-to]').forEach(function(n){var to=+n.getAttribute('data-to'),t0=null;function st(t){t0=t0||t;var k=Math.min(1,(t-t0)/1200);n.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('ro-RO');if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)})}})},{threshold:.2}):null;
+document.querySelectorAll('.xr').forEach(function(el){if(io)io.observe(el);else{el.classList.add('on');el.querySelectorAll('[data-to]').forEach(function(n){n.textContent=n.getAttribute('data-to')})}})})();</script>"""
+
+
+def showcase_html(s):
+    """Portada escaparate (estilo Apple) a partir de s['showcase']: héroe animado, galería, cifras, gama, comparación, situaciones."""
+    c = s['showcase']
+    P = {x['slug']: x for x in s.get('products', [])}
+
+    def pic(slug):
+        x = P[slug]
+        if x.get('img_local'):
+            return '<img src="/img/%s" alt="%s" loading="lazy" decoding="async">' % (x['img_local'], esc(x['name']))
+        return x.get('art') or s.get('art_default', '')
+
+    def aff(x):
+        if 'profitshare' not in x.get('link', ''):
+            return ''
+        return '<a class="xlink" href="%s" rel="%s" target="_blank">%s ›</a>' % (esc(x['link']), REL, x.get('link_label', 'Vezi oferta'))
+
+    gal = ''.join('<a class="xg-card" href="/%s.html"><span class="xg-k">%s</span><b>%s</b><span class="xg-t">%s</span><div class="xg-pic">%s</div><span class="xg-more">Află mai mult ›</span></a>'
+                  % (sl, esc(P[sl]['name']), big, line, pic(sl)) for sl, big, line in c['gallery'])
+    stats = ''.join('<div class="xs-i"><div class="xs-n"><span data-to="%s">%s</span><small>%s</small></div><div class="xs-l">%s</div><div class="xs-c">%s</div></div>'
+                    % (n, n, u, l, cap) for n, u, l, cap in c['stats'])
+    line = ''
+    for sl, big in c['line']:
+        x = P[sl]
+        line += ('<div class="xl-card"><div class="xl-pic">%s</div><div class="xl-b"><span class="xl-r">%s</span><h3>%s</h3><div class="xl-big">%s</div><p>%s</p>'
+                 '<div class="xl-p">%s</div><div class="xl-cta"><a class="xbtn" href="/%s.html">Detalii</a>%s</div></div></div>') % (
+            pic(sl), x.get('ribbon') or '&nbsp;', esc(x['name']), big, x.get('tagline', ''), x['price'], sl, aff(x))
+    cmp_ = ''
+    for sl, rows in c['cmp']:
+        x = P[sl]
+        cmp_ += '<div class="xc-col"><div class="xc-pic">%s</div><h3>%s</h3><p class="xc-t">%s</p><ul>%s</ul><div class="xc-p">%s</div><a class="xbtn" href="/%s.html">Detalii</a> %s</div>' % (
+            pic(sl), esc(x['name']), x.get('tagline', ''), ''.join('<li><span>%s</span><b>%s</b></li>' % kv for kv in rows), x['price'], sl, aff(x))
+    sit = ''.join('<a href="%s" style="background:linear-gradient(160deg,%s,%s)"><i>%s</i><b>%s</b><span>%s</span></a>' % (h, g1, g2, e, t, d)
+                  for h, e, t, d, g1, g2 in c['sit'])
+    nav = ''.join('<a href="%s">%s</a>' % kv for kv in c['nav'])
+    out = '<style>.xh,.xg,.xs,.xl,.xc,.xsc,.xnav{--xa:%s;--xg:%s;--xh1:%s}\n%s\n%s</style>' % (c['acc'], c['glow'], c['hero_bg'], SHOW_CSS, c.get('css', ''))
+    out += ('<section class="xh"><div class="wrap"><p class="xey">%s</p><h1>%s</h1><p class="xsub">%s</p>'
+            '<div class="xctas"><a class="xbtn" href="%s">%s</a><a class="xbtn ghost" href="%s">%s</a></div></div>%s</section>') % (
+        c['eyebrow'], c['h1'], c['sub'], c['cta1'][1], c['cta1'][0], c['cta2'][1], c['cta2'][0], c['svg'])
+    out += '<nav class="xnav" aria-label="Pe această pagină"><div class="wrap">%s</div></nav>' % nav
+    out += '<section class="xg" id="galerie"><div class="wrap"><h2 class="xsec-h xr">%s</h2><p class="xsec-p xr">%s</p><div class="xg-row">%s</div></div></section>' % (c['gallery_h'], c['gallery_p'], gal)
+    out += ('<section class="xs" id="cifre"><div class="wrap"><h2 class="xsec-h xr">%s</h2><p class="xsec-p xr">%s</p><div class="xs-g xr">%s</div>'
+            '<p class="xnote">%s</p><a class="xbtn" href="%s">%s</a></div></section>') % (c['stats_h'], c['stats_p'], stats, c['stats_note'], c['stats_cta'][1], c['stats_cta'][0])
+    out += '<section class="xl" id="gama"><div class="wrap"><h2 class="xsec-h xr">%s</h2><p class="xsec-p xr">%s</p><div class="xl-g">%s</div></div></section>' % (c['line_h'], c['line_p'], line)
+    out += '<section class="xc" id="fata-in-fata"><div class="wrap"><h2 class="xsec-h xr">%s</h2><p class="xsec-p xr">%s</p><div class="xc-g xr">%s</div></div></section>' % (c['cmp_h'], c['cmp_p'], cmp_)
+    out += '<section class="xsc" id="situatii"><div class="wrap"><h2 class="xsec-h xr">%s</h2><p class="xsec-p xr">%s</p><div class="xsc-g xr">%s</div></div></section>' % (c['sit_h'], c['sit_p'], sit)
+    return out + SHOW_JS
+
+
+def trim_home(body):
+    """En modo escaparate quita de la portada clásica la lista de accesos rápidos y la cuadrícula de productos (ya están arriba)."""
+    body = re.sub(r'<div class="picks">.*?</div>\n', '', body, count=1, flags=re.S)
+    return re.sub(r'<section class="sec" id="modele">.*?</section>', '<span id="modele"></span>', body, count=1, flags=re.S)
+
+
 def top_offer(s, p):
     """Caseta de oferta sub primul paragraf (model RoboAsig). Implicit foloseste side_*; un site o poate inlocui cu s['top_offer']."""
     o = s.get('top_offer') or {'text': '<b>%s</b> %s' % (s['side_title'], s['side_text']), 'href': s.get('side_href', '/'), 'btn': s.get('side_btn', 'Deschide calculatorul')}
@@ -680,10 +778,12 @@ def render(s, p):
         p = dict(p, body=fill(s, p['body']))
     h = head(s, p) + header(s, p)
     kind = p.get('kind', 'page')
-    if p['slug'] == 'index' and s.get('home_top'):
+    if p['slug'] == 'index' and (s.get('home_top') or s.get('showcase')):
         # Portada "escaparate" (estilo Apple): bloque propio a ancho completo y debajo el contenido habitual.
+        sc = s.get('showcase')
+        body = trim_home(p['body']) if sc and sc.get('trim', True) else p['body']
         h += """%s
-<main><div class="wrap">%s%s</div></main>""" % (s['home_top'], p['body'], faq_html(p.get('faq')))
+<main><div class="wrap">%s%s</div></main>""" % (showcase_html(s) if sc else s['home_top'], body, faq_html(p.get('faq')))
     elif p['slug'] == 'index':
         h += """<section class="hero"><div class="wrap"><h1>%s</h1><p>%s</p><div class="badges">%s</div></div></section>
 <main><div class="wrap">%s%s</div></main>""" % (p['h1'], p['lead'], ''.join('<span>%s</span>' % b for b in s['badges']),
