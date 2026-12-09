@@ -92,6 +92,7 @@ table.t td.n,table.t th.n{text-align:right;white-space:nowrap}
 .note{font-size:14px;color:var(--mut)}
 .box{background:#fff;border:1px solid var(--line);border-left:5px solid var(--ac);border-radius:12px;padding:14px 16px;margin:18px 0}
 .box.info{border-left-color:var(--c2)}
+.pc .im img[src$=".png"],.phero .im img[src$=".png"]{filter:drop-shadow(0 14px 14px rgba(0,0,0,.16));padding:6%%;box-sizing:border-box}.pc .im:has(img[src$=".png"]),.phero .im:has(img[src$=".png"]){background:radial-gradient(circle at 50%% 58%%,#fff 0,#eceef1 78%%)}
 .topoffer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.topoffer p{margin:0;flex:1 1 260px}.topoffer .btn{white-space:nowrap}
 .share{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 18px;font-size:14px;color:#5b6672}.share .sh{display:inline-block;padding:7px 12px;border-radius:8px;color:#fff;text-decoration:none;font-weight:700}.share .fb{background:#1877f2}.share .wa{background:#1fa855}
 main.content{padding:26px 0 10px}
@@ -422,6 +423,38 @@ PRESS = {
 }
 
 
+def cutout(im, press=False):
+    """Deja el producto sin fondo. PNG ya transparente: se respeta tal cual. Foto de tienda con fondo blanco:
+    se quita el blanco conectado con los bordes y se recorta al producto. Fotos de ambiente o de prensa con fondo: sin tocar."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageChops
+    w, h = im.size
+    a = im.split()[3]
+    border = [(i, 0) for i in range(0, w, 7)] + [(i, h - 1) for i in range(0, w, 7)] + [(0, j) for j in range(0, h, 7)] + [(w - 1, j) for j in range(0, h, 7)]
+    if sum(1 for p in border if a.getpixel(p) < 200) > 0.6 * len(border):
+        return im, True  # ya viene sin fondo
+    if press:
+        return im, False
+    rgb = im.convert('RGB')
+    white = sum(1 for p in border if min(rgb.getpixel(p)) > 238)
+    if white < 0.9 * len(border):
+        return im, False
+    r, g, b = rgb.split()
+    near = ImageChops.darker(ImageChops.darker(r, g), b).point(lambda v: 255 if v > 236 else 0)
+    f = near.copy()
+    for p in border:
+        if f.getpixel(p) == 255:
+            ImageDraw.floodfill(f, p, 128)
+    bgmask = f.point(lambda v: 255 if v == 128 else 0)
+    alpha = ImageChops.invert(bgmask).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+    im.putalpha(ImageChops.darker(alpha, a))
+    box = im.split()[3].point(lambda v: 255 if v > 12 else 0).getbbox()
+    if box:
+        pad = int(0.04 * max(box[2] - box[0], box[3] - box[1]))
+        box = (max(0, box[0] - pad), max(0, box[1] - pad), min(w, box[2] + pad), min(h, box[3] + pad))
+        im = im.crop(box)
+    return im, True
+
+
 def fetch_images(s, out):
     """Descarga las fotos oficiales (campo img) y las reduce a WebP. Si algo falla, se queda la ilustración SVG."""
     for x in s.get('products', []):
@@ -447,14 +480,20 @@ def fetch_images(s, out):
             req = urllib.request.Request(x['img'], headers={'User-Agent': 'Mozilla/5.0 (site build)'})
             data = urllib.request.urlopen(req, timeout=30).read()
             im = Image.open(io.BytesIO(data))
-            im = im.convert('RGBA')  # sin recortes: las licencias de prensa piden la imagen sin modificar
-            bg = Image.new('RGB', im.size, (255, 255, 255))
-            bg.paste(im, mask=im.split()[3])
-            im = bg
+            im = im.convert('RGBA')
+            im, cut = cutout(im, press=x['slug'] in PRESS or x.get('img_press'))
             im.thumbnail((900, 900))
-            name = x['slug'] + '.webp'
-            im.save(os.path.join(out, 'img', name), 'WEBP', quality=82, method=6)
-            x['img_local'], x['img_wh'] = name, im.size
+            if cut:  # producto sin fondo: PNG con transparencia
+                name = x['slug'] + '.png'
+                q = im.quantize(colors=256, method=Image.Quantize.FASTOCTREE) if hasattr(Image, 'Quantize') else im
+                q.save(os.path.join(out, 'img', name), 'PNG', optimize=True)
+            else:  # foto de ambiente (licencias de prensa: sin modificar)
+                bg = Image.new('RGB', im.size, (255, 255, 255))
+                bg.paste(im, mask=im.split()[3])
+                im = bg
+                name = x['slug'] + '.webp'
+                im.save(os.path.join(out, 'img', name), 'WEBP', quality=82, method=6)
+            x['img_local'], x['img_wh'], x['img_cut'] = name, im.size, cut
         except Exception as e:  # noqa
             print('imagen fallida', x['slug'], e)
 
@@ -694,6 +733,10 @@ SHOW_CSS = """.xh{background:radial-gradient(120% 90% at 50% 0,var(--xh1) 0,#0b0
 .xsc{background:#fff;padding:70px 0}.xsc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
 .xsc a{border-radius:28px;padding:30px 26px;min-height:220px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
 .xsc a b{font-size:25px;line-height:1.15;letter-spacing:-.01em}.xsc a span{opacity:.85;margin-top:6px}.xsc a i{position:absolute;top:22px;right:24px;font-style:normal;font-size:46px}
+.xh-v{position:relative;min-height:min(88vh,800px);display:flex;align-items:flex-end;padding:0 0 64px}.xh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xh-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0,rgba(0,0,0,.45) 55%,rgba(0,0,0,.82) 100%)}.xh-in{position:relative;z-index:1;width:100%}.xh-v .xsub{color:#e5e5ea}
+.xcred{font-size:12px;color:rgba(255,255,255,.55);margin:6px 0 0}
+.xg-pic,.xl-pic,.xc-pic{background:radial-gradient(circle at 50% 58%,#fff 0,#eceef1 78%);border-radius:20px}.xg-pic img[src$=".png"],.xl-pic img[src$=".png"],.xc-pic img[src$=".png"]{filter:drop-shadow(0 16px 16px rgba(0,0,0,.18))}
 .xr{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.xr.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.xr{opacity:1;transform:none;transition:none}}"""
 
@@ -737,9 +780,17 @@ def showcase_html(s):
                   for h, e, t, d, g1, g2 in c['sit'])
     nav = ''.join('<a href="%s">%s</a>' % kv for kv in c['nav'])
     out = '<style>.xh,.xg,.xs,.xl,.xc,.xsc,.xnav{--xa:%s;--xg:%s;--xh1:%s}\n%s\n%s</style>' % (c['acc'], c['glow'], c['hero_bg'], SHOW_CSS, c.get('css', ''))
-    out += ('<section class="xh"><div class="wrap"><p class="xey">%s</p><h1>%s</h1><p class="xsub">%s</p>'
-            '<div class="xctas"><a class="xbtn" href="%s">%s</a><a class="xbtn ghost" href="%s">%s</a></div></div>%s</section>') % (
-        c['eyebrow'], c['h1'], c['sub'], c['cta1'][1], c['cta1'][0], c['cta2'][1], c['cta2'][0], c['svg'])
+    if c.get('video'):
+        v = c['video']
+        out += ('<section class="xh xh-v"><video class="xh-bg" autoplay muted loop playsinline preload="metadata" poster="%s"><source src="%s" type="video/mp4"></video>'
+                '<div class="xh-ov"></div><div class="wrap xh-in"><p class="xey">%s</p><h1>%s</h1><p class="xsub">%s</p>'
+                '<div class="xctas"><a class="xbtn" href="%s">%s</a><a class="xbtn ghost" href="%s">%s</a></div>%s</div></section>') % (
+            v['poster'], v['src'], c['eyebrow'], c['h1'], c['sub'], c['cta1'][1], c['cta1'][0], c['cta2'][1], c['cta2'][0],
+            ('<p class="xcred">%s</p>' % v['credit']) if v.get('credit') else '')
+    else:
+        out += ('<section class="xh"><div class="wrap"><p class="xey">%s</p><h1>%s</h1><p class="xsub">%s</p>'
+                '<div class="xctas"><a class="xbtn" href="%s">%s</a><a class="xbtn ghost" href="%s">%s</a></div></div>%s</section>') % (
+            c['eyebrow'], c['h1'], c['sub'], c['cta1'][1], c['cta1'][0], c['cta2'][1], c['cta2'][0], c['svg'])
     out += '<nav class="xnav" aria-label="Pe această pagină"><div class="wrap">%s</div></nav>' % nav
     out += '<section class="xg" id="galerie"><div class="wrap"><h2 class="xsec-h xr">%s</h2><p class="xsec-p xr">%s</p><div class="xg-row">%s</div></div></section>' % (c['gallery_h'], c['gallery_p'], gal)
     out += ('<section class="xs" id="cifre"><div class="wrap"><h2 class="xsec-h xr">%s</h2><p class="xsec-p xr">%s</p><div class="xs-g xr">%s</div>'
@@ -889,6 +940,9 @@ def build(sid):
     if s.get('js'):
         with open(os.path.join(out, 'app.js'), 'w') as f:
             f.write(s['js'].strip() + '\n')
+    media = os.path.join(ROOT, '..', 'media')
+    if os.path.isdir(media):  # vídeos y pósters propios de la web
+        shutil.copytree(media, os.path.join(out, 'media'), dirs_exist_ok=True)
     for n in s['assets']:
         shutil.copy(os.path.join(ROOT, '..', n), os.path.join(out, n))
     with open(os.path.join(out, 'favicon.svg'), 'w') as f:

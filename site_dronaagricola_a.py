@@ -533,3 +533,11 @@ _s.SITE['showcase'] = {
             ('/atestat-pilot-drona-agricola.html', '🎓', 'Atestat de pilot', 'Ce certificate AACR îți trebuie.', '#5a4a1b', '#211b08'),
             ('/cat-costa-o-drona-agricola.html', '💶', 'Cât costă o dronă', 'Pachete, baterii, costuri ascunse.', '#3d3d45', '#121216')],
 }
+
+# --- 4 dic 2026 (3): video real în erou + fotografii DJI oficiale fără fundal (PNG transparent din kitul de presă)
+_s.SITE['showcase']['video'] = {'src': '/media/drona-hero.mp4', 'poster': '/media/drona-hero.jpg', 'credit': 'Video: Pexels'}
+_DJI_PNG = {'dji-agras-t25p': 'https://mnd-assets.mynewsdesk.com/image/upload/c_limit,w_1400,f_png/kj3sojgauko2zy8enddhyj',
+            'dji-agras-t50': 'https://mnd-assets.mynewsdesk.com/image/upload/c_limit,w_1400,f_png/pu5ljxxgbu5210emmga7jt'}
+for _x in _s.SITE['products']:
+    if _x['slug'] in _DJI_PNG:
+        _x['img'], _x['img_credit'], _x['img_press'] = _DJI_PNG[_x['slug']], 'Foto: DJI (material de presă)', True
