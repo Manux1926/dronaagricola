@@ -541,3 +541,115 @@ _DJI_PNG = {'dji-agras-t25p': 'https://mnd-assets.mynewsdesk.com/image/upload/c_
 for _x in _s.SITE['products']:
     if _x['slug'] in _DJI_PNG:
         _x['img'], _x['img_credit'], _x['img_press'] = _DJI_PNG[_x['slug']], 'Foto: DJI (material de presă)', True
+
+# --- 17 dic 2026: 2 articole de cumpărare (Search Console: „drona agricola pret”, „drone agricole”, „drona agricultura”)
+_FIN_BODY = """<p>O dronă agricolă de stropit costă de la circa 9.000–10.000 de euro fără TVA pentru un pachet compact și peste 20.000 de euro pentru modelele mari. Mulți fermieri întreabă dacă o pot lua cu bani europeni. Răspunsul scurt: <strong>da, se poate încerca, dar nu există o finanțare dedicată dronelor</strong>, iar drona trebuie să intre la una dintre categoriile de cheltuieli eligibile ale unui program AFIR.</p>
+<div class="box info"><b>Pe scurt (decembrie 2026):</b> cea mai potrivită linie pentru fermele mici a fost DR-14 „Investiții în fermele de mici dimensiuni” (AFIR): până la 50.000 de euro pe proiect, maximum 85% din costurile eligibile. Sesiunea din 2026 a fost deschisă între 1 septembrie și 31 octombrie și este închisă acum. Urmărește pe afir.ro anunțul următoarei sesiuni.</div>
+
+<h2>DR-14: finanțarea pentru fermele mici</h2>
+<p>Potrivit ghidului publicat de AFIR în august 2026, intervenția DR-14 are un buget de 108 milioane de euro și acordă granturi nerambursabile de până la 50.000 de euro pe proiect. Ajutorul public acoperă cel mult 85% din costurile eligibile; restul de minimum 15% (și orice cheltuială neeligibilă) îl plătește fermierul.</p>
+<div class="tw"><table class="t"><tr><th>Condiție</th><th>DR-14 (sesiunea 2026)</th></tr>
+<tr><td>Valoare maximă</td><td>50.000 € / proiect</td></tr>
+<tr><td>Intensitate</td><td>maximum 85% din costurile eligibile</td></tr>
+<tr><td>Dimensiunea fermei</td><td>4.000–11.999 € SO (praguri mai mici pentru unele sectoare, de ex. legume: 2.300 € SO)</td></tr>
+<tr><td>Cine poate depune</td><td>PFA, II, IF, SRL și alte forme juridice, cu statut de fermier verificat în baza APIA</td></tr>
+<tr><td>Cheltuieli eligibile relevante</td><td>„mașini agricole specializate și echipamente noi” și soluții digitale pentru agricultură de precizie</td></tr>
+<tr><td>Sesiunea 2026</td><td>1 septembrie – 31 octombrie 2026 (închisă)</td></tr></table></div>
+<p class="note">Sursa: Ghidul solicitantului DR-14 publicat de AFIR (august 2026), prezentat de StartupCafe, și anunțul de sesiune AFIR. Condițiile exacte se pot schimba de la o sesiune la alta.</p>
+
+<h2>Intră drona la cheltuieli eligibile?</h2>
+<p>Ghidul DR-14 nu numește dronele explicit. Ele pot fi argumentate la două categorii: <strong>echipamente noi specializate</strong> (o dronă de stropit sau de împrăștiere) și <strong>soluții digitale pentru agricultura de precizie</strong> (o dronă multispectrală pentru hărți de vegetație și aplicare variabilă). Ce verifici înainte să o pui în proiect:</p>
+<ul><li><strong>Baza de prețuri de referință AFIR.</strong> Achizițiile simple se fac pe baza ofertelor și a bazei de date cu prețuri de referință publicate de AFIR. Verifică dacă există o categorie potrivită pentru drona ta sau dacă îți trebuie oferte comparative.</li>
+<li><strong>Echipament nou.</strong> Ghidul vorbește de echipamente noi, deci o dronă second-hand nu se potrivește.</li>
+<li><strong>Legalitatea utilizării.</strong> Tratamentele fitosanitare cu drona nu au încă un cadru legal clar în România. Un proiect care se bazează doar pe stropit poate primi întrebări la evaluare. O dronă care face și monitorizare sau împrăștiere de îngrășăminte e mai ușor de justificat. Vezi <a href="/legislatie-drone-agricole-2026.html">situația legală</a>.</li>
+<li><strong>Consultantul.</strong> Cere-i unui consultant AFIR să confirme în scris că drona e eligibilă la sesiunea în care depui, înainte să plătești avansuri.</li></ul>
+
+<h2>Exemplu de calcul</h2>
+<p>Un pachet DJI Agras T25P cu 2 baterii era oferit în octombrie 2026 de un dealer la 9.138 € fără TVA (după o reducere de 1.000 €). Cu un grant de 85%, partea ta ar fi de circa 1.370 € plus TVA-ul (de regulă neeligibil pentru plătitorii de TVA). Cu un pachet T50 complet, de aproximativ 14.500 € fără TVA, contribuția proprie de 15% ar fi de aproximativ 2.180 €.</p>
+<p class="note">Calcul ilustrativ: valoarea finanțată depinde de proiect, de punctaj și de prețurile de referință AFIR. Prețurile pachetelor sunt din oferta publicată de RIAGRO (12 octombrie 2026), citată de Financiarul.ro.</p>
+
+<h2>Dacă nu prinzi o sesiune AFIR</h2>
+<ul><li><strong>Leasing sau credit pentru utilaje.</strong> Dealerii DJI Agras lucrează de obicei cu firme de leasing. Cere oferta de leasing odată cu oferta de preț.</li>
+<li><strong>Prestator în loc de dronă proprie.</strong> Sub câteva sute de hectare tratate pe an, un prestator iese adesea mai ieftin. Vezi <a href="/pret-stropit-cu-drona-hectar.html">cât costă stropitul cu drona la hectar</a>.</li>
+<li><strong>Dronă mai mică, fără generator.</strong> Pachetul de bază T25P are cea mai mică investiție inițială.</li></ul>
+<p>Compară costul pe hectar pentru ferma ta în <a href="/calculator-cost-hectar.html">calculatorul dronă vs prestator vs tractor</a> și vezi toate prețurile în ghidul <a href="/cat-costa-o-drona-agricola.html">cât costă o dronă agricolă</a>.</p>"""
+
+_FIN_FAQ = [
+    ('Pot cumpăra o dronă agricolă cu fonduri AFIR?',
+     'Se poate încerca prin programele care finanțează echipamente agricole noi, de exemplu DR-14 pentru fermele mici (până la 50.000 € și maximum 85% din costurile eligibile). Nu există însă o finanțare dedicată dronelor, așa că eligibilitatea trebuie confirmată pentru fiecare sesiune.'),
+    ('Când se deschide următoarea sesiune DR-14?',
+     'Sesiunea din 2026 a fost deschisă între 1 septembrie și 31 octombrie 2026. Data următoarei sesiuni o anunță AFIR pe afir.ro.'),
+    ('Se finanțează o dronă second-hand?',
+     'Ghidul DR-14 se referă la echipamente noi, deci o dronă second-hand nu se încadrează la această cheltuială.'),
+    ('Cât plătesc eu dacă primesc finanțare de 85%?',
+     'Plătești cel puțin 15% din costurile eligibile plus cheltuielile neeligibile. La un pachet de circa 9.100 € fără TVA, partea ta ar fi de aproximativ 1.370 €, plus TVA dacă acesta nu e eligibil pentru tine.'),
+]
+
+_PRET_BODY = """<p>Nu ai nevoie de o dronă proprie ca să-ți stropești cultura cu drona. Mulți fermieri lucrează cu un prestator care vine cu drona, operatorul și bateriile și facturează la hectar. Iată cât costă în 2026 și când începe să merite o dronă proprie.</p>
+<div class="box info"><b>Pe scurt:</b> o misiune agricolă cu drona costă în jur de <b>100–150 lei/ha</b> (Transilvania Business, noiembrie 2026). La suprafețe foarte mari prețul poate coborî: un prestator citat de Revista Ferma ajungea până la 65 lei/ha peste 1.000 de hectare.</div>
+
+<h2>Prețuri orientative 2026</h2>
+<div class="tw"><table class="t"><tr><th>Situație</th><th>Preț orientativ</th><th>Sursă</th></tr>
+<tr><td>Misiune agricolă obișnuită</td><td>100–150 lei/ha</td><td>Transilvania Business, nov. 2026</td></tr>
+<tr><td>Contracte pe suprafețe medii</td><td>85–150 lei/ha</td><td>Revista Ferma</td></tr>
+<tr><td>Peste 1.000 ha contractate</td><td>de la ~65 lei/ha</td><td>Revista Ferma</td></tr></table></div>
+<p class="note">Prețurile depind de distanța până la fermă, forma parcelelor, cultură, volumul de soluție și numărul de treceri. Produsul fitosanitar se plătește separat.</p>
+
+<h2>Ce intră în preț</h2>
+<ul><li><strong>Drona, bateriile și generatorul</strong> prestatorului.</li>
+<li><strong>Operatorul</strong> cu atestatul de pilot. Vezi <a href="/atestat-pilot-drona-agricola.html">ce certificate trebuie să aibă</a>.</li>
+<li><strong>Planificarea zborului</strong> pe conturul parcelei.</li>
+<li>De regulă <strong>nu intră</strong>: produsul fitosanitar, apa și deplasările lungi. Întreabă din start.</li></ul>
+
+<h2>Cât de repede lucrează</h2>
+<p>Drona lucrează cu volum mic de soluție, de obicei 10–15 L/ha față de sute de litri cu erbicidatorul, deci se oprește rar pentru realimentare. Un prestator citat de Revista Ferma a lucrat 90 de hectare în 10 ore cu o dronă mai veche, cu lățime de lucru de 6,5 m. Una nouă, cu 9 m, poate face teoretic până la 160 de hectare în 10 ore.</p>
+
+<h2>Prestator sau dronă proprie?</h2>
+<p>Un pachet DJI Agras T25P cu 2 baterii costa în octombrie 2026 circa 9.100 € fără TVA, adică aproximativ 46.000 de lei. La 125 lei/ha plătiți unui prestator, prețul dronei acoperă cam 370 de hectare-tratament, fără să socotești operatorul, bateriile de schimb și reparațiile.</p>
+<ul><li><strong>Sub câteva sute de ha-tratament pe an:</strong> prestatorul e de obicei mai avantajos.</li>
+<li><strong>Peste ~1.000 ha-tratament pe an</strong> sau dacă vrei să oferi și tu servicii: drona proprie se amortizează în câțiva ani.</li>
+<li>Între cele două praguri contează cifrele tale. Pune-le în <a href="/calculator-cost-hectar.html">calculatorul de cost pe hectar</a>.</li></ul>
+
+<h2>Ce verifici la un prestator</h2>
+<ul><li>Are <strong>autorizație de operare AACR</strong> pentru tipul de lucrare și <strong>asigurare de răspundere civilă</strong>.</li>
+<li>Produsul pe care vrei să-l aplici are pe etichetă indicații pentru aplicarea cu volum mic sau cu drona. Cere confirmarea Oficiului Fitosanitar Județean. Tratamentele fitosanitare cu drona nu au încă un cadru legal clar în România: vezi <a href="/legislatie-drone-agricole-2026.html">ce e legal acum</a>.</li>
+<li>Îți dă <strong>raportul zborului</strong> (hartă, suprafață, volum aplicat), util la controale și la evidența tratamentelor.</li></ul>
+<p>Dacă vrei să cumperi totuși, vezi <a href="/cat-costa-o-drona-agricola.html">prețurile dronelor</a> și <a href="/finantare-drona-agricola.html">ce finanțări există</a>.</p>"""
+
+_PRET_FAQ = [
+    ('Cât costă stropitul cu drona la hectar?',
+     'În 2026, o misiune agricolă cu drona costă în jur de 100–150 lei/ha. La contracte mari, de peste 1.000 de hectare, prețul poate coborî spre 65 lei/ha. Produsul fitosanitar se plătește separat.'),
+    ('Câte hectare stropește o dronă pe zi?',
+     'Depinde de dronă și de teren. Un prestator a lucrat 90 de hectare în 10 ore cu o dronă cu 6,5 m lățime de lucru; modelele noi, cu 9 m, pot face teoretic până la 160 de hectare în 10 ore.'),
+    ('Când merită să-mi cumpăr dronă în loc de prestator?',
+     'De regulă abia de la câteva sute până la peste o mie de hectare-tratament pe an. Sub acest prag, prestatorul iese de obicei mai ieftin. Calculul exact îl faci cu calculatorul de cost pe hectar.'),
+]
+
+PAGES.append({
+    'slug': 'finantare-drona-agricola',
+    'date': '2026-12-17',
+    'date_ro': '17 decembrie 2026',
+    'title': 'Finanțare dronă agricolă 2026: AFIR DR-14 și alternative',
+    'kind': 'article',
+    'short': 'Finanțare dronă agricolă',
+    'desc': 'Poți lua o dronă agricolă cu bani AFIR? DR-14 pentru ferme mici: până la 50.000 €, 85% din costuri, ce e eligibil, ce verifici și un calcul pe DJI Agras T25P și T50.',
+    'h1': 'Finanțare pentru drona agricolă: ce poți obține de la AFIR',
+    'lead': 'Ce program se potrivește, cât acoperă, dacă drona e eligibilă și cât plătești tu din buzunar.',
+    'body': _FIN_BODY + '\n' + _lead_box('o dronă agricolă', 'finantare-drona-agricola'),
+    'faq': _FIN_FAQ,
+})
+PAGES.append({
+    'slug': 'pret-stropit-cu-drona-hectar',
+    'date': '2026-12-17',
+    'date_ro': '17 decembrie 2026',
+    'title': 'Preț stropit cu drona la hectar în 2026 (prestator)',
+    'kind': 'article',
+    'short': 'Preț stropit cu drona',
+    'desc': 'Cât costă stropitul cu drona la hectar în 2026: 100–150 lei/ha la prestator, de la ~65 lei/ha pe suprafețe mari. Ce intră în preț și când merită drona proprie.',
+    'h1': 'Cât costă stropitul cu drona la hectar în 2026',
+    'lead': 'Prețuri reale de la prestatori, ce include tariful și de la câte hectare merită să-ți cumperi drona ta.',
+    'body': _PRET_BODY + '\n' + _lead_box('stropit cu drona (prestator)', 'pret-stropit-cu-drona-hectar'),
+    'faq': _PRET_FAQ,
+})
+_s.SITE['showcase']['sit'] = [('/pret-stropit-cu-drona-hectar.html', '💰', 'Preț la hectar', 'Cât cere un prestator în 2026.', '#3d6b1f', '#142408'),
+                              ('/finantare-drona-agricola.html', '🇪🇺', 'Finanțare AFIR', 'Până la 50.000 €, 85% din cost.', '#1f3a5f', '#0b1622')] + _s.SITE['showcase']['sit'][:2]
