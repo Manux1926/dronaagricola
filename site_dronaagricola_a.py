@@ -653,3 +653,116 @@ PAGES.append({
 })
 _s.SITE['showcase']['sit'] = [('/pret-stropit-cu-drona-hectar.html', '💰', 'Preț la hectar', 'Cât cere un prestator în 2026.', '#3d6b1f', '#142408'),
                               ('/finantare-drona-agricola.html', '🇪🇺', 'Finanțare AFIR', 'Până la 50.000 €, 85% din cost.', '#1f3a5f', '#0b1622')] + _s.SITE['showcase']['sit'][:2]
+
+# --- 19 dic 2026: 2 pagini noi pe căutări exacte: drone profesionale agricultura + închiriere dronă agricolă
+_PROF_BODY = """<p>Când cauți „drone profesionale pentru agricultură” găsești de toate: de la drone mici cu cameră, bune pentru filmări, până la utilaje de 50 de kilograme care stropesc zeci de hectare pe oră. Aici vezi ce înseamnă de fapt o dronă agricolă profesională, ce tipuri există și cât costă în 2026.</p>
+<div class="box info"><b>Pe scurt:</b> o dronă agricolă profesională are rezervor de 20–100 L, navigație RTK cu precizie de centimetri, zbor automat pe traseu și senzori de evitare a obstacolelor. Un pachet complet pornește de la circa 10.100 € (DJI Agras T25P) și trece de 15.500 € la modelele de 40 L. Pentru monitorizare, o dronă multispectrală costă în jur de 4.500 €.</div>
+
+<h2>Ce face o dronă „profesională”</h2>
+<ul><li><strong>Sarcină utilă reală.</strong> Rezervor de 20–100 L pentru stropit și 30–150 L pentru împrăștiat granule (îngrășăminte, semințe).</li>
+<li><strong>Zbor automat.</strong> Desenezi parcela pe telecomandă sau o încarci dintr-o hartă, iar drona zboară singură pe benzi paralele, cu suprapunere controlată.</li>
+<li><strong>Poziționare RTK.</strong> Precizie de ordinul centimetrilor, deci nu sare benzi și nu stropește de două ori aceeași zonă.</li>
+<li><strong>Siguranță.</strong> Radar și camere pentru obstacole (stâlpi, copaci, fire), urmărirea terenului pe pante.</li>
+<li><strong>Rezistență.</strong> Construită să fie spălată după tratamente și să zboare zilnic, sezon de sezon.</li></ul>
+<p>O dronă de consum cu cameră (de tip DJI Mini sau Mavic obișnuit) poate face poze frumoase lanului, dar nu poate stropi și nu dă hărți de vegetație utilizabile agronomic.</p>
+
+<h2>Cele trei tipuri de drone profesionale agricole</h2>
+<div class="tw"><table class="t"><tr><th>Tip</th><th>Ce face</th><th>Modele</th><th>Preț orientativ</th></tr>
+<tr><td>Stropit și împrăștiere, compacte</td><td>Tratamente pe parcele mici, vii, livezi; împrăștiere 25 kg</td><td><a href="/dji-agras-t25p.html">DJI Agras T25P</a></td><td>de la ~10.100 €</td></tr>
+<tr><td>Stropit și împrăștiere, mari</td><td>Culturi de câmp, prestatori; rezervor 40–100 L</td><td><a href="/dji-agras-t50.html">Agras T50</a>, <a href="/dji-agras-t55.html">T55</a>, <a href="/dji-agras-t70p.html">T70P</a>, <a href="/dji-agras-t100.html">T100</a>, <a href="/xag-p150-max.html">XAG P150 Max</a></td><td>T50 de la ~15.500 €; restul la cerere</td></tr>
+<tr><td>Cartografiere și monitorizare</td><td>Hărți NDVI, numărare plante, zone cu stres hidric, hărți pentru aplicare variabilă</td><td><a href="/dji-mavic-3-multispectral.html">DJI Mavic 3 Multispectral</a></td><td>~4.500 €</td></tr></table></div>
+<p class="note">Prețuri orientative din ofertele dealerilor, fără TVA. Pachetele diferă prin numărul de baterii, încărcător sau generator. Toate cifrele, în ghidul <a href="/cat-costa-o-drona-agricola.html">cât costă o dronă agricolă</a>.</p>
+
+<h2>Comparație rapidă: dronele de stropit</h2>
+<div class="tw"><table class="t"><tr><th>Model</th><th>Rezervor stropire</th><th>Lățime de lucru</th><th>Rezervor împrăștiere</th><th>Potrivit pentru</th></tr>
+<tr><td>Agras T25P</td><td>20 L</td><td>4–7 m</td><td>30 L</td><td>vii, livezi, parcele mici</td></tr>
+<tr><td>Agras T50</td><td>40 L</td><td>4–11 m</td><td>75 L</td><td>culturi mari, prestatori</td></tr>
+<tr><td>Agras T55</td><td>50 L</td><td>4–11 m</td><td>80 L</td><td>ferme medii și mari</td></tr>
+<tr><td>Agras T70P</td><td>70 L</td><td>—</td><td>100 L</td><td>prestatori, peste 1.000 ha/an</td></tr>
+<tr><td>Agras T100</td><td>100 L</td><td>5–13 m</td><td>150 L</td><td>ferme foarte mari, flote</td></tr>
+<tr><td>XAG P150 Max</td><td>80 L</td><td>5–10 m</td><td>115 L</td><td>alternativă la DJI</td></tr></table></div>
+<p>Toate specificațiile, față în față, sunt în <a href="/dji-agras-comparatie.html">comparația DJI Agras</a>.</p>
+
+<h2>Ce îți mai trebuie în afară de dronă</h2>
+<ul><li><strong>Baterii de schimb și încărcare rapidă.</strong> O baterie ține un singur zbor de lucru, așa că la stropit se lucrează prin rotație, cu 2–3 baterii și un încărcător sau un generator la marginea câmpului.</li>
+<li><strong>Atestat de pilot.</strong> Dronele de stropit zboară în categoria „specifică”, cu certificat AACR. Vezi <a href="/atestat-pilot-drona-agricola.html">ce atestat îți trebuie</a>.</li>
+<li><strong>Asigurare de răspundere civilă</strong> pentru operare.</li>
+<li><strong>Situația legală a tratamentelor.</strong> Stropitul cu drona nu are încă un cadru legal clar în România; vezi <a href="/legislatie-drone-agricole-2026.html">ce e legal acum</a>.</li></ul>
+
+<h2>Cumpărare, prestator sau finanțare</h2>
+<p>Pentru o fermă care tratează câteva sute de hectare pe an, un prestator iese de obicei mai ieftin: <a href="/pret-stropit-cu-drona-hectar.html">100–150 lei/ha în 2026</a>. Drona proprie începe să merite peste ~1.000 de hectare-tratament pe an sau dacă vrei să oferi și tu servicii. Calculul pentru ferma ta îl faci în <a href="/calculator-cost-hectar.html">calculatorul de cost pe hectar</a>, iar dacă vrei să cumperi, vezi ce <a href="/finantare-drona-agricola.html">finanțări AFIR</a> există.</p>"""
+
+_PROF_FAQ = [
+    ('Ce dronă profesională e potrivită pentru o fermă mică?',
+     'Pentru parcele mici, vii și livezi, un model compact cu rezervor de 20 L, cum e DJI Agras T25P, de la circa 10.100 € pachetul. Sub câteva sute de hectare tratate pe an, merită comparat și cu un prestator.'),
+    ('Cât costă o dronă agricolă profesională?',
+     'În 2026, de la circa 10.100 € pentru un pachet DJI Agras T25P și de la circa 15.500 € pentru Agras T50. Modelele mari (T70P, T100, XAG P150 Max) au preț la cerere. O dronă multispectrală pentru monitorizare costă în jur de 4.500 €.'),
+    ('Pot folosi o dronă obișnuită cu cameră în agricultură?',
+     'Doar pentru inspecții vizuale. Pentru hărți de vegetație ai nevoie de o dronă multispectrală, iar pentru tratamente de o dronă de stropit cu rezervor și zbor automat.'),
+    ('Am nevoie de atestat pentru o dronă agricolă profesională?',
+     'Da. Dronele de stropit se operează în categoria specifică, cu certificat de pilot AACR și autorizație de operare. Detaliile sunt în ghidul despre atestatul de pilot.'),
+]
+
+_INCH_BODY = """<p>Mulți fermieri caută „închiriere dronă agricolă” pentru că nu vor să plătească 10.000–15.000 € pe o dronă folosită câteva zile pe an. În practică, aproape întotdeauna nu închiriezi drona singură, ci serviciul: un prestator vine cu drona, operatorul și bateriile și facturează la hectar.</p>
+<div class="box info"><b>Pe scurt:</b> în 2026 un prestator cere în jur de <b>100–150 lei/ha</b> pentru o misiune cu drona; la suprafețe foarte mari, prețul poate coborî spre 65 lei/ha. Închirierea dronei fără operator e rară, pentru că pilotarea cere atestat AACR, iar o dronă de 40–50 kg nu e un echipament pe care firmele îl dau ușor din mână.</div>
+
+<h2>Cele trei variante reale</h2>
+<div class="tw"><table class="t"><tr><th>Variantă</th><th>Cum funcționează</th><th>Cost</th><th>Pentru cine</th></tr>
+<tr><td>Prestator (dronă + operator)</td><td>Plătești la hectar, prestatorul face tot</td><td>~100–150 lei/ha, produsul separat</td><td>majoritatea fermelor</td></tr>
+<tr><td>Dronă fără operator</td><td>Închiriezi echipamentul și zbori tu</td><td>la ofertă, rar disponibil</td><td>doar dacă ai atestat și autorizație de operare</td></tr>
+<tr><td>Leasing pe dronă proprie</td><td>Plătești rate lunare și ai drona tot timpul</td><td>pachet de la ~10.100 € (T25P)</td><td>ferme mari sau viitori prestatori</td></tr></table></div>
+<p class="note">Tarife de prestator: Transilvania Business (noiembrie 2026) și Revista Ferma. Detalii în <a href="/pret-stropit-cu-drona-hectar.html">prețul stropitului cu drona la hectar</a>.</p>
+
+<h2>De ce nu se închiriază drona „goală”</h2>
+<ul><li><strong>Atestatul.</strong> Dronele de stropit se pilotează în categoria „specifică”, cu certificat AACR și autorizație de operare. Fără ele, zborul nu e legal. Vezi <a href="/atestat-pilot-drona-agricola.html">ce atestat îți trebuie</a>.</li>
+<li><strong>Riscul de avarie.</strong> O aterizare greșită sau un fir electric ratat costă mii de euro. Puține firme își asumă asta fără operatorul lor.</li>
+<li><strong>Logistica.</strong> Drona nu lucrează singură: are nevoie de 2–3 baterii prin rotație, încărcător sau generator și cineva care prepară soluția.</li></ul>
+
+<h2>Ce să ceri în oferta prestatorului</h2>
+<ol><li><strong>Prețul pe hectar</strong> și ce include: deplasarea, apa, numărul de treceri.</li>
+<li><strong>Autorizația AACR</strong> și <strong>asigurarea de răspundere civilă</strong>.</li>
+<li><strong>Volumul de soluție la hectar</strong> și mărimea picăturilor pentru produsul tău.</li>
+<li><strong>Raportul zborului</strong> (hartă, suprafață, volum aplicat), util la evidența tratamentelor.</li>
+<li><strong>Disponibilitatea în fereastra de tratament.</strong> În vârf de sezon prestatorii sunt aglomerați; rezervă din timp.</li></ol>
+<p>Tratamentele fitosanitare cu drona nu au încă un cadru legal clar în România. Cere confirmarea Oficiului Fitosanitar Județean și verifică eticheta produsului. Vezi <a href="/legislatie-drone-agricole-2026.html">ce e legal acum</a>.</p>
+
+<h2>Când merită să cumperi în loc să închiriezi</h2>
+<p>Un pachet DJI Agras T25P costa în octombrie 2026 circa 9.100 € fără TVA (după reducere), adică aproximativ 46.000 de lei. La 125 lei/ha plătiți unui prestator, prețul dronei acoperă cam 370 de hectare-tratament, fără operator, baterii de schimb și reparații. De aceea drona proprie începe să merite abia de la câteva sute până la peste o mie de hectare-tratament pe an. Pune cifrele tale în <a href="/calculator-cost-hectar.html">calculatorul de cost pe hectar</a> și vezi ce <a href="/finantare-drona-agricola.html">finanțare</a> poți obține dacă vrei să cumperi.</p>"""
+
+_INCH_FAQ = [
+    ('Cât costă închirierea unei drone agricole?',
+     'Cel mai des plătești serviciul, nu drona: în 2026, în jur de 100–150 lei/ha pentru o misiune cu drona, cu operator inclus. La contracte de peste 1.000 de hectare, prețul poate coborî spre 65 lei/ha. Produsul fitosanitar se plătește separat.'),
+    ('Pot închiria o dronă agricolă fără operator?',
+     'Rar. Pilotarea unei drone de stropit cere certificat AACR și autorizație de operare, iar riscul de avarie e mare, așa că majoritatea firmelor oferă doar serviciul cu operatorul lor.'),
+    ('Ce e mai avantajos: închiriere sau dronă proprie?',
+     'Sub câteva sute de hectare-tratament pe an, prestatorul iese de obicei mai ieftin. Drona proprie merită de la câteva sute până la peste o mie de hectare-tratament pe an sau dacă vrei să faci și prestări de servicii.'),
+]
+
+PAGES.append({
+    'slug': 'drone-profesionale-agricultura',
+    'date': '2026-12-19',
+    'date_ro': '19 decembrie 2026',
+    'title': 'Drone profesionale pentru agricultură 2026: tipuri și prețuri',
+    'kind': 'article',
+    'short': 'Drone profesionale agricultură',
+    'desc': 'Ce înseamnă o dronă agricolă profesională: stropit, împrăștiere și cartografiere. Modele DJI Agras și XAG, specificații și prețuri 2026, de la ~10.100 €.',
+    'h1': 'Drone profesionale pentru agricultură: ce tipuri există și cât costă',
+    'lead': 'Diferența dintre o dronă cu cameră și un utilaj agricol care zboară, cele trei tipuri de drone profesionale și prețurile din 2026.',
+    'body': _PROF_BODY + '\n' + _lead_box('o dronă agricolă profesională', 'drone-profesionale-agricultura'),
+    'faq': _PROF_FAQ,
+})
+PAGES.append({
+    'slug': 'inchiriere-drona-agricola',
+    'date': '2026-12-19',
+    'date_ro': '19 decembrie 2026',
+    'title': 'Închiriere dronă agricolă 2026: preț la hectar și variante',
+    'kind': 'article',
+    'short': 'Închiriere dronă agricolă',
+    'desc': 'Închiriere dronă agricolă în 2026: prestator cu operator de la ~100–150 lei/ha, de ce drona fără operator e rară, ce ceri în ofertă și când merită să cumperi.',
+    'h1': 'Închiriere dronă agricolă: cât costă și ce variante ai în 2026',
+    'lead': 'De ce aproape mereu închiriezi serviciul, nu drona, cât costă la hectar și de la câte hectare merită să cumperi.',
+    'body': _INCH_BODY + '\n' + _lead_box('închiriere dronă / prestator', 'inchiriere-drona-agricola'),
+    'faq': _INCH_FAQ,
+})
+_s.SITE['showcase']['sit'] = [('/drone-profesionale-agricultura.html', '🚁', 'Drone profesionale', 'Tipuri, modele și prețuri 2026.', '#3d6b1f', '#142408'),
+                              ('/inchiriere-drona-agricola.html', '🤝', 'Închiriere dronă', 'Prestator de la ~100 lei/ha.', '#1f3a5f', '#0b1622')] + _s.SITE['showcase']['sit'][:2]
