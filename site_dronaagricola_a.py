@@ -766,3 +766,27 @@ PAGES.append({
 })
 _s.SITE['showcase']['sit'] = [('/drone-profesionale-agricultura.html', '🚁', 'Drone profesionale', 'Tipuri, modele și prețuri 2026.', '#3d6b1f', '#142408'),
                               ('/inchiriere-drona-agricola.html', '🤝', 'Închiriere dronă', 'Prestator de la ~100 lei/ha.', '#1f3a5f', '#0b1622')] + _s.SITE['showcase']['sit'][:2]
+
+# --- 27 dic 2026: întărire pagină „drona agricola pret” (H1 exact, prețuri în lei, FAQ)
+_PRET_LEI = """<h2>Drona agricolă preț în lei (orientativ)</h2>
+<div class="tw"><table class="t"><tr><th>Model</th><th>Preț în euro</th><th>Aprox. în lei</th></tr>
+<tr><td><a href="/dji-agras-t25p.html">DJI Agras T25P</a></td><td>de la ~10.100 €</td><td>~51.000 lei</td></tr>
+<tr><td><a href="/dji-agras-t50.html">DJI Agras T50</a></td><td>de la ~15.500 €</td><td>~79.000 lei</td></tr>
+<tr><td><a href="/dji-mavic-3-multispectral.html">DJI Mavic 3 Multispectral</a></td><td>~4.500 €</td><td>~23.000 lei</td></tr>
+<tr><td>Pachete mari (T100 cu generator și RTK)</td><td>spre ~60.000 €</td><td>~305.000 lei</td></tr></table></div>
+<p class="note">Conversie la aproximativ 5,1 lei/euro, rotunjită. Dealerii facturează de obicei în euro sau la cursul zilei; cere oferta cu TVA inclus. Pentru tipurile de drone și ce face fiecare, vezi <a href="/drone-profesionale-agricultura.html">drone profesionale pentru agricultură</a>; dacă vrei doar serviciul, vezi <a href="/inchiriere-drona-agricola.html">închirierea cu operator</a>.</p>
+"""
+_PRET_FAQ_ADD = [
+    ('Cât costă o dronă agricolă în lei?',
+     'Orientativ, de la circa 51.000 de lei pentru un pachet DJI Agras T25P (~10.100 €) și circa 79.000 de lei pentru Agras T50 (~15.500 €), la un curs de aproximativ 5,1 lei/euro. Pachetele mari pot trece de 300.000 de lei.'),
+    ('Care e cea mai ieftină dronă agricolă de stropit?',
+     'Dintre modelele noi vândute în România, DJI Agras T25P este cea mai accesibilă dronă de stropit, cu pachete de la circa 10.100 €. Mai ieftin decât atât găsești doar drone second-hand sau serviciul unui prestator, de la circa 100 lei/ha.'),
+]
+for _p in _s.SITE['pages']:
+    if _p['slug'] == 'cat-costa-o-drona-agricola':
+        _p['h1'] = 'Drona agricolă preț 2026: cât costă fiecare model'
+        _p['body'] = _p['body'].replace('<h2>Ce primești într-un pachet complet</h2>', _PRET_LEI + '\n<h2>Ce primești într-un pachet complet</h2>', 1)
+        _qs = [q for q, a in _p.get('faq', [])]
+        _p['faq'] = list(_p.get('faq', [])) + [x for x in _PRET_FAQ_ADD if x[0] not in _qs]
+        _p['modified'] = '2026-12-27'
+        _p['date_ro'] = '27 decembrie 2026'
