@@ -790,3 +790,23 @@ for _p in _s.SITE['pages']:
         _p['faq'] = list(_p.get('faq', [])) + [x for x in _PRET_FAQ_ADD if x[0] not in _qs]
         _p['modified'] = '2026-12-27'
         _p['date_ro'] = '27 decembrie 2026'
+
+# --- 1 ian 2027: anul 2027 în titlurile ghidurilor evergreen (datele din text rămân cu data lor)
+import re as _re_y
+import site_dronaagricola as _s_y
+try:
+    import site_dronaagricola_p as _p_y
+except ImportError:
+    _p_y = None
+_Y_SLUGS = {'index', 'cat-costa-o-drona-agricola', 'inchiriere-drona-agricola', 'dji-agras-comparatie', 'drone-profesionale-agricultura'}
+_Y_RX = _re_y.compile(r'(?<!ianuarie )(?<!februarie )(?<!martie )(?<!aprilie )(?<!mai )(?<!iunie )(?<!iulie )(?<!august )(?<!septembrie )(?<!octombrie )(?<!noiembrie )(?<!decembrie )\b2026\b')
+def _y27(_d):
+    for _k in ('title', 'h1', 'desc', 'lead'):
+        if isinstance(_d.get(_k), str):
+            _d[_k] = _Y_RX.sub('2027', _d[_k])
+for _pg in list(_s_y.SITE['pages']) + list(PAGES):
+    if _pg.get('slug') in _Y_SLUGS:
+        _y27(_pg)
+        _pg['modified'] = '2027-01-01'
+if 'index' in _Y_SLUGS and _p_y is not None and isinstance(getattr(_p_y, 'CFG', None), dict):
+    _y27(_p_y.CFG)
